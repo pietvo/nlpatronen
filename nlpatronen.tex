@@ -1,0 +1,617 @@
+\documentclass[
+realfonts,
+%onecolumn,	% for symmetric single-column layout
+% asym,		% for asymmetric single-column layout
+% deftables,	% if you insist on using vertical lines in tabulars
+]{maps}
+
+\usepackage[scaled=.8]{DejaVuSansMono}
+
+% load packages. Please check whether you really need them.
+%\usepackage{url}
+\usepackage{booktabs}
+\usepackage{mflogo}
+\usepackage{boxedminipage}
+\usepackage[tableposition=above]{caption}
+\usepackage{tabularx}
+\usepackage{threeparttable}
+\usepackage{xcolor}
+
+\usepackage{hyperref}
+%\usepackage{multicol}
+%\usepackage[style=base]{subcaption}
+%\usepackage[round]{natbib}
+
+\setupArticle{      % Use {} if argument contains comma's!
+% titel
+          Title = {De Nederlandse Afbreekpatronen voor \TeX},
+       SubTitle = {Geschiedenis en werking},
+   RunningTitle = {Nederlandse Afbreekpatronen},
+% author
+         Author = Pieter van Oostrum,
+          Email = pieter@vanoostrum.org,
+        Address = Leidsche Rijn\\
+                  Utrecht,
+% Issue
+         Period = voorjaar,
+         Number = 55,
+           Year = 2025,
+           Page = 1,
+% Intro
+           Keywords = {\TeX, woordafbreking},
+           Language = dutch,
+           Abstract = {Dit artikel beschrijft de totstandkoming van de
+             Nederlandse afbreekpatronen voor \TeX, alsmede hoe deze patronen binnen
+             een \TeX{} systeem gebruikt worden.}
+}
+
+\newcommand{\bs}{\symbol{'134}}
+\newcommand{\cmd}[1]{\texttt{\def\{{\char`\{}\def\}{\char`\}}\bs#1}}
+\newcommand{\MetaType}{\textsc{MetaType}}
+\newcommand{\textrace}{{\TeX}\-\textsc{trace}}
+\newcommand{\repeatfootnote}[1]{\textsuperscript{\footnotesize\ref*{#1}}}
+\newcommand{\meta}[1]{⟨\emph{#1}⟩}
+\newcommand\woord[1]{`\texttt{#1}'}
+\newenvironment{QT}
+  {\par\smallskip\noindent
+    \raisebox{-0.4\height}[0pt][0pt]{\color{gray}\Huge``~}\hrulefill\par
+    \smallskip\noindent\ignorespaces}
+  % {\par\noindent\hrulefil\raisebox{-\baselineskip}[0pt][0pt]{\color{gray}\Huge''}\\
+  %   \makebox[\linewidth][r]{\hrulefil\raisebox{-\baselineskip}[0pt][0pt]{\color{gray}\Huge''}}%
+  %   \par\smallskip}
+  {\par\noindent
+    \begin{tabularx}{\linewidth}{@{}Xr@{}}&\raisebox{-0.4\height}[0pt][0pt]{\color{gray}\Huge''}\\
+      \cline{1-1}
+    \end{tabularx}\par\medskip
+  }
+
+\begin{document}
+\maketitle
+
+\section{Inleiding}
+
+Het oorspronkelijke \TeX{} van Donald Knuth was helemaal op het Engels
+gericht. De fonts bevatten de tekens die in het Engels en in de wiskunde
+voorkwamen. Woorden werden afgebroken volgens Engelse afbreekregels.
+Opmerkelijk is deze zin in het proefschrift van Frank Liang, die het
+afbreekalgoritme voor \TeX{} ontwikkeld heeft: ``One necessary component
+of the system is a computer-based algorithm for hyphenating English
+words.''\cite[p.~1]{liang1983thesis}. Let op het woord `English'.
+ 
+Er was een mogelijkheid om de afbreekregels te vervangen door die van
+een andere taal, maar dan had je een nieuw \TeX{} programma daarvoor
+nodig (strikt gesproken een nieuw `format'). Knuth ontwikkelde \TeX{} in
+eerste instantie om zijn eigen boeken (The Art of Computer Programming)
+te kunnen zetten. Het is in eerste instantie populair geworden doordat
+de American Mathematical Society (AMS) het geadopteerd heeft, maar dat
+was nog steeds een Engelstalige omgeving.
+
+En dat gaf natuurlijk aanleiding tot de vraag naar afbreekpatronen voor
+andere talen, waaronder het Nederlands.
+
+Ik, als niet-historicus, ga nu proberen eerst een historisch verantwoord
+overzicht te maken van de ontwikkeling van deze Nederlandse
+afbreekpatronen. Het maakt het iets makkelijker dat ik hier ook aan
+meegewerkt heb.
+
+Als we de MAPS doorspitten, dan komen we in 1988 in MAPS nummer 2 het
+verslag van de tweede NTG vergadering\cite{ntg1988nov24} het volgende
+tegen:
+
+\begin{QT}
+\textbf{\large 5.5 Nederlandse \TeX}\\
+
+Veel belangstelling blijkt er te bestaan in een public domain versie van
+de Nederlandse afbreekpatronen.
+
+N. Poppelier vermeldt dat men in Utrecht bezig is om op een officiële
+manier uit een Nederlandse lijst van afgebroken woorden, patronen te
+genereren. Echter de te gebruiken woordenlijst blijkt niet public domain
+te zijn. Er zijn pogingen ondernomen om van een vrij te gebruiken
+woordenlijst uit te gaan.
+
+T. Jurriens blijkt ook pogingen te ondernemen om patronen in het public
+domain onder te brengen.
+
+H. Brouwer heeft via \TeX{}Hax afbreekpatronen voor de Nederlandse taal
+verkregen. Hij gaat na of deze vrij zijn. Implementatie heeft inmiddels
+plaatsgevonden. Voor 90-95\% blijken afbrekingen correct te gebeuren.
+
+P. Tutelaers had via mail een lijst van Nederlandse afbreekpatronen uit
+België ontvangen. Ook enkele andere aanwezigen bleken patronen van
+diverse bronnen verkregen te hebben. Inventarisatie is hard nodig en zou
+een goede start voor een nieuw op te richten werkgroep kunnen zijn.
+
+Meerdere afbreekpatronen tegelijkertijd kunnen via een multi-language
+\TeX{} afgehandeld worden. In \TeX{}Hax blijkt meer hierover vermeld te
+staan. G. de Jong heeft van de multi-language \TeX{} een VAX
+implementatie welke geen problemen geeft. Hij heeft contact met de
+auteur ervan voor een eventuele verspreiding ervan in Nederland.
+\end{QT}
+
+In dezelfde bijeenkomst:
+
+``Werkgroep 13: Nederlandse \TeX{} Een nieuw te vormen werkgroep. Grote
+behoefte was er naar zaken als Nederlandse afbreekpatronen en
+Nederlandse style files. ''
+
+Maar, let op: in de vergadering van de werkgroep op 9 november 1989 wordt gesteld:\cite{werkgroep13-1990verslag}\\
+\begin{quote}
+  2.2 Afbreekpatronen\\
+  Dit gaat buiten de werkgroep om. 
+\end{quote}
+
+\TeX{}Hax is een mailing list van TUG, die al sinds 1986 bestaat.
+Archieven vanaf april 2000 staan op de TUG mailing list
+site\footnote{\url{https://tug.org/mail-archives/texhax/}}. Oude
+archieven van 1968-2003 staan op
+CTAN\footnote{\url{https://ctan.org/pkg/texhax}}. De laatste zijn niet
+doorzoekbaar. Ze staan per jaar in een map; ongeveer 100 gecomprimeerde
+bestanden per jaargang. Om te zoeken moet je ze downloaden,
+decomprimeren, en dan kun je lokaal zoeken.
+
+Ik vond hiermee o.a. dat er naast Nederlands gevraagd werd naar
+afbreekpatronen voor Hebreeuws (inclusief bijbehorend font), IJslands,
+Hongaars, Spaans, Italiaans, Portugees, Frans, Zweeds, Deens, Noors en
+Duits (al aanwezig).
+
+Zie bijvoorbeeld het bericht van Theo de Klerk (DEC) op 31 augustus 1988:
+\begin{QT}
+\texttt{%
+DUTCH HYPHENATION PATTERNS\\[1ex]
+%
+  To implement a proper version of LaTeX on our machines, I'd like to
+  know if there is any dutch hyphenation pattern for TeX available
+  anywhere in netland.
+}
+\end{QT}
+
+Enige tijd later (22 september 1988) komt er een antwoord van Peter Vanroose (K.U. Leuven):
+
+\begin{QT}
+{\ttfamily
+Some time ago, I constructed the file HYPHEN\_NEDERLANDS.TeX, which
+works fairly well. It is even a lot smaller than HYPHEN.TeX; this is not
+so stange (sic!), because the splitting rules in dutch are rather strict
+and consistent. The only caveat is, that compound words (and those are
+in principle unlimited in dutch) are sometimes not splitted right. This
+of course can be cured by inserting `\verb|\-|'s in the text itself.
+Fortunately, this is not happening too much. It can be remarked that
+newspapers seem to have the same ``compound word splitting'' problem
+with their automatic splitter.
+
+Installation:
+
+Replace the file HYPHEN.TEX by the one given below.\\
+Run initex on the preferred format (e.g. PLAIN.TEX or LPLAIN.TEX).\\
+Rename the output .FMT file :\\
+ e.g. PLAIN.FMT \verb|--->| PLAIN\_NEDERLANDS.FMT\\
+Replace the original HYPHEN.TEX.\\
+Define the commands\\ nTeX   as ``\verb|TeX &plain_nederlands|'',\\
+                    nLaTeX as ``\verb|TeX &lplain_nederlands|''.
+}
+\end{QT}
+
+Het bestand \texttt{HYPHEN\_NEDERLANDS.TeX} was bijgesloten.
+
+Ik weet niet of dit de patronen uit België zijn waar Piet Tutelaers naar
+verwijst, maar het lijkt mij wel waarschijnlijk.
+
+Uit de verwoording leid ik af, dat dit handgemaakte patronen zijn,
+gebaseerd op de Nederlandse spellingsregels van die tijd.
+
+Deze patronen zijn in oktober 1989 ook te vinden op de NTG file
+server\cite{ntg1989server}.
+
+\begin{QT}
+\begin{verbatim}
+* Dutch hyphenation patterns.
+* Hyphen1.TeX: short but satisfactory.
+               (author: Peter Vanroose)
+* Hyphen1.doc: some notes by Peter Vanroose.
+
+* Hyphen2.TeX:
+* long and powerful. (author: Henk Pennings) (sic!)
+* note that this requires stretching the 'triesize'
+* of both TeX and IniTeX!
+\end{verbatim}
+\end{QT}
+
+Op 10 december 1989 meldt Don Hosek op \TeX{}Hax dat op een ftp server
+in Claremont de volgende afbreekpatronen staan:\\[1ex]
+
+\noindent
+\begin{tabular}{ll}
+DEHYPH.TEX   & German Hyphenation \\
+DEHYPHA.TEX  & German Hyphenation with Umlaut \\
+ISHYPHA.TEX  & Icelandic Hyphenation \\
+ITHYPH.TEX   & Italian Hyphenation \\
+NEHYPH.TEX   & Dutch Hyphenation \\
+PTHYPH.TEX   & Portuguese Hyphenation \\
+TKHYPHA.TEX  & Turkish Hyphenation \\
+\end{tabular}
+
+De opmerking van Nico Poppelier dat ``men in Utrecht bezig is om op een
+officiële manier uit een Nederlandse lijst van afgebroken woorden,
+patronen te genereren.'' slaat op het werk waar Henk Penning en ik mee
+bezig waren en waar bovenstaande \texttt{Hyphen2.TeX} het resultaat van
+is. Of dit het bovengenoemde \texttt{NEHYPH.TEX} is weet ik niet. Ik zal
+het resultaat van ons werk in dit artikel aanduiden als de CELEX
+patronen, om redenen die verderop duidelijk gemaakt worden.
+
+Henk Penning is helaas een paar jaar geleden veel te jong overleden. Ik
+moet het daarom met mijn herinnering doen.
+
+Ook op de ftp server van Informatica op de Universiteit Utrecht
+(\texttt{archive.cs.ruu.nl}) waren ze in 1990 te vinden in de map
+\texttt{TEX}\cite{oostrum1990ruu}:
+
+``The following listing is the INDEX file in the TEX subdirectory. For
+information contact Piet van Oostrum \texttt{<piet@cs.ruu.nl>}''
+
+%\verb|-r--r--r--    1 henkp     archive     30763 Jun 15 12:22 hyphen.dutch.Z| 
+\begin{verbatim}
+...
+... henkp 30763 Jun 15 12:22 hyphen.dutch.Z
+...
+\end{verbatim}
+
+`\texttt{henkp}' was de gebruikersnaam van Henk Penning. Hij was
+systeembeheerder bij Informatica.
+
+Verder werden de afbreekpatronen gedistribueerd op de NTG
+diskettes\cite{vannes1990diskette}:\\ We hebben daar diskette
+\texttt{NTG006C} (346.112 bytes) met de map \texttt{HYPPAT}:
+\begin{verbatim}
+VANROOSE.NOT  Informatie + Nederlandse Hyphenation file
+VANROOSE.HYP  van Peter Vanroose (2760 bytes)
+CELEX.NOT     Informatie + Noord-Vlaams Hyphenation
+CELEX.HYP     pattern CELEX/RUU (59758 bytes)
+\end{verbatim}
+Verder Nederlandse stijlen en nog wat extra's.
+
+Het lijkt mij dat hier Nederland en Vlaams verwisseld is (hoewel Vlaams
+ook Nederlands is). En wat Noord-Vlaams moet betekenen is mij
+onduidelijk. Ik denk dat Noord-Nederlands bedoeld is. Al vraag ik mij af
+of er echt verschil is tussen Vlaamse en Noord-Nederlandse
+afbreekpatronen.
+
+De oude afbreekbestanden blijken nog bewaard te zijn in een obscuur
+hoekje van
+CTAN\footnote{\url{https://ctan.org/tex-archive/obsolete/language/hyphenation/nl}}:
+(De Notes heb ik zelf toegevoegd.)
+
+\begin{verbatim}
+Name        Size    Date	         Notes
+nehyph1.tex	38 kB	1991-07-03	Ingekorte CELEX patronen
+nehyph2.tex	51 kB	1991-07-03	Originele CELEX patronen
+nehyph3.tex	 2 kB	1991-07-03	Patronen Peter Vanroose
+\end{verbatim}
+Het verschil tussen nehyph2.tex (51749 bytes) en CELEX.HYP (59758) is te
+verklaren doordat de bestanden op de diskettes in MSDOS formaat zijn
+waarbij een regelovergang 2 bytes is en nehyph2.tex in Unix formaat met
+1 byte per regelovergang.
+
+In de rest van het artikel zal ik eerst uitleggen hoe de afbreekpatronen
+eruit zien, hoe \TeX's afbreekalgoritme werkt, en hoe de patronen
+gebruikt worden in dat algoritme. Dan hoe ze gemaakt kunnen worden.
+Daarna zal ik beschrijven hoe de afbreekpatronen van Henk Penning en mij
+tot stand gekomen zijn, wat de beperkingen ervan waren, en hoe de
+verdere ontwikkeling tot de tegenwoordig gebruikte patronen is verlopen.
+Om tenslotte te eindigen met enkele overpeinzingen (?????).
+
+\section{\TeX's afbreekalgoritme}
+\label{sec:algoritme}
+
+Het huidige afbreekalgoritme in \TeX{} is in 1980--1982 ontworpen door
+Frank Liang, een PhD student van Knuth. Computers waren in die tijd
+langzaam en hadden niet veel geheugen, dus een voorwaarde was dat het
+algoritme snel was en niet veel geheugen nodig had. Liangs algoritme
+voldoet hieraan. Bovendien is het algoritme onafhankelijk van welke taal
+gebruikt wordt. Het algoritme is niet 100\% correct; het kan
+afbreekpunten missen, of soms ongewenste afbreekpunten toevoegen, maar
+deze missers zijn redelijk zeldzaam. Voor dit soort gevallen heeft
+\TeX{} een `uitzonderingslijst' waar deze moeilijke gevallen in
+aangegeven kunnen worden.
+
+In de huidige uitzonderingslijst staat o.a.
+\texttt{wa-ter-staats-in-ge-ni-eur}, waar \woord{-} een mogelijk
+afbreekpunt aangeeft. Liangs algoritme met de huidige Nederlandse
+afbreekpatronen zou de volgende afbreekpunten genereren:
+\texttt{wa-ter-staat-s-in-ge-ni-eur}, dus een onterecht afbreekpunt
+tussen \woord{t} en \woord{s}. Aan de andere kant staat het woord
+\texttt{staats-in-ge-ni-eur} niet in de uitzonderingen lijst, en als je
+dit woord zou gebruiken bestaat de kans dat \TeX{} het afbreekt tussen
+de \woord{t} en de \woord{s}. Nu is dit een woord dat niet zo gauw
+gebruikt zal worden, dus zo erg is dit niet. Trouwens, op de site van de
+TaalUnie, waar je woorden kunt
+controleren\footnote{https://woordenlijst.org} wordt dit woord niet
+herkend. Wel wordt een soortgelijk woord gesuggereerd, nl.
+\texttt{staatsingrijpen}, en de afbreking van dit woord in \TeX{} is ook
+fout, nl. \texttt{staat-s-in-grij-pen}. Daarentegen wordt het woord
+\texttt{staatsinrichting} wel goed afgebroken als
+\texttt{staats-in-rich-ting}. Verderop zullen we onderzoeken waardoor
+dit verschil veroorzaakt wordt.
+
+In mijn Van Dale woordenboek\cite{vandale1996handwoordenboek}
+zijn de enige woorden die met `staats' beginnen en een afbreking tussen
+de \woord{t} en \woord{s} hebben, de woorden met \woord{staatsie}
+erin. Het zou in principe mogelijk moeten zijn om hiervoor aparte
+afbreekpatronen toe te voegen. Alleen is het soms makkelijker om woorden
+aan de uitzonderingslijst toe te voegen dan de patronenlijst aan te
+passen. In een \TeX{} document kun je zelf extra uitzonderingen
+toevoegen met het commando \cmd{hyphenation}, bijvoorbeeld
+\begin{verbatim}
+\hyphenation{staats-in-ge-ni-eur staats-in-grij-pen}
+\end{verbatim}
+Na het controleren van een woord in de uitzonderingslijst (waarbij
+alleen het gehele woord exact gecontroleerd wordt), komt het eigenlijke
+algoritme van Liang in beeld. Ik zal hier een beknopte uitleg van geven.
+
+We beginnen met de structuur van de patronen. Hier is zo'n patroon uit het huidige patronenbestand voor Nederlands (\texttt{hyph-nl.tex}): \texttt{.ge5r4e}
+
+De \woord{.} aan het begin betekent dat dit patroon alleen van
+toepassing is aan het begin van een woord; op dezelfde manier kan er ook
+een \woord{.} aan het eind van een patroon staan. De letters geven
+aan op welk woorddeel het patroon van toepassing is, hier dus
+\woord{gere} aan het begin van een woord; en de cijfers geven de
+(on)wenselijkheid van een afbreking op die plaats aan – dit is een
+cijfer van 0 t/m 9, waarbij 0 i.h.a. weggelaten wordt. Een even cijfer
+verhindert afbreking op dat punt; een oneven cijfer bevordert afbreking
+op dat punt. Hoe hoger het cijfer, hoe sterker de (on)wenselijkheid,
+m.a.w. een hoger cijfer annuleert een lager cijfer. Als op een bepaalde
+plaats in één patroon een 3 staat, en in een ander patroon een 4, dan
+wint de 4, en vindt er op die plaats dus geen afbreking plaats.
+
+Conceptueel werkt het afbreekalgoritme als volgt:
+
+\begin{enumerate}
+\item eerst worden begin- en eindmarkeringen aan het woord toegevoegd
+(d.w.z. een \woord{.})
+\item dan worden alle substrings van het woord vergeleken met de
+patronen (kijk of de letters kloppen)
+\item als een patroon klopt dan worden de cijfers ervan onthouden op de
+juiste plaats in het woord; als er meerdere zijn op een plaats dan wordt
+het maximum genomen
+\item Als het resultaat op een bepaalde plaats oneven is, dan is dat een
+mogelijk afbreekpunt.
+\end{enumerate}
+
+Dit klinkt als veel werk, en dat zou het ook zijn als het algoritme niet
+een slimme datastructuur zou gebruiken om dit veel efficiënter te maken.
+Deze datastructuur heet een
+\emph{trie}\footnote{\url{https://en.wikipedia.org/wiki/Trie}}. Dit is
+een boom, waarbij elke node geïndexeerd wordt met een waarde (in dit
+geval een letter of \woord{.}) om de volgende node te vinden. In de
+nodes staan de cijfers van de patronen opgeslagen. Door vanaf het begin
+(de beginmarkering \woord{.}), en dan telkens vanaf de volgende letter
+door de boom te wandelen en de volgende letter als index te gebruiken,
+controleer je efficiënt welke patronen passen.
+
+In de \TeX() implementatie wordt de \emph{trie} dan nog gecompactificeerd in een lineaire structuur, maar het gaat te ver voor dit artikel om dit te beschrijven en het is ook irrelevant voor de rest van het verhaal.
+
+Een uitgebreidere uitleg kun je vinden in appendix H van het
+\TeX{}book\cite{knuthtexbook}. En als je de details wilt weten dan moet
+je Frank Liangs proefschrift\cite{liang1983thesis} bestuderen. En als je
+het nog gedetailleerder wilt, bekijk dan de originele \TeX{} code in
+`\TeX: The Program'\cite[Part 42 en 43, sectie 919--966, pp.
+386--402]{knuthtextheprogram}. Er zijn ook andere implementaties van dit
+algoritme beschikbaar waarmee je kunt experimenteren\footnote{Zie bijv.
+  de Python implementatie van Ned Batchelder op
+  \url{https://nedbatchelder.com/code/modules/hyphenate.html}, die ik
+  (aangepast) gebruikt heb voor de voorbeelden in dit artikel.}.
+
+In onderstaand voorbeeld heb ik het woord \woord{afbreken} door het
+algoritme met de huidige Nederlandse patronen gehaald. Dit geeft het
+volgende resultaat waarbij ik de alleen de patronen die passen weergeef.
+Ik heb spaties tussen de letters gezet om plaats te maken voor de
+cijfers.
+
+\begin{verbatim}
+. a f b r e k e n .
+. a4
+. a f3
+   4f b 
+     1b 
+     3b r4
+           1k e 
+               4n . 
+  ---------------
+   4 3   4 1   4
+  a f-b r e-k e n
+\end{verbatim}
+
+Er zitten wat interessante patronen bij, bijvoorbeeld \woord{1b}: dit
+zegt dat er vóór een \woord{b} afgebroken mag worden, maar niet heel
+sterk. Er zijn dan weer andere patronen die dat in specifieke gevallen
+verhinderen, zoals \woord{4bt4}, dat zegt dat voor en na \woord{bt} niet
+afgebroken mag worden, tenzij er natuurlijk nog weer een passend patroon
+zou zijn met een 5 erin, maar die zitten er niet in.
+
+Het volgende patroon is \woord{3br4}; dit breekt af voor \woord{br}, en
+is zelfs nog iets sterker. Voor \woord{br} wordt altijd afgebroken en
+erna nooit; er zitten geen patronen in die nog sterker zijn.
+
+Let op: deze patronen zijn gegenereerd (zie verderop); er is dus niet
+over nagedacht, in tegenstelling tot de patronen van Peter Vanroose.
+
+Dan nu de vraag waarom \woord{staatsingenieur} niet goed wordt
+afgebroken maar \woord{staatsinrichting} wel. Ik zal niet alle patronen
+laten zien die toegepast worden (15 voor \woord{staatsingenieur} en 16
+voor \woord{staatsinrichting}), maar alleen degene die relevant zijn voor
+dit probleem.
+
+Er is een patroon \woord{1si} dat in beide gevallen van toepassing is
+tussen de \woord{t} en de \woord{s}. Vandaar dat bij
+\woord{staatsingenieur} daar een afbreekpunt komt. Maar bij
+\woord{staatsinrichting} is ook het patroon \woord{4sinr} van
+toepassing, dat zegt dat voor \woord{sinr} niet afgebroken moet worden.
+De 4 annuleert de 1. Bij \woord{staatsingenieur} of
+\woord{staatsingrijpen} is er niet een vergelijkbaar patroon.
+
+\begin{verbatim}
+. s t a a t s i n r i c h t i n g .
+           1s i
+           4s i n r
+\end{verbatim}
+
+Overigens breken zowel de CELEX patronen en die van Peter Vanroose
+\woord{staatsingenieur} op dezelfde manier verkeerd af. De CELEX
+patronen breken \woord{staatsinrichting} goed af, maar die van Peter
+Vanroose maken hier foutief \woord{staat-sin-rich-ting} van.
+
+Het is enigszins triest dat het woord \woord{afbreekalgoritme}
+afgebroken wordt als \woord{af-breekal-go-rit-me}, waarbij het
+afbreekpunt tussen beide woorddelen \woord{afbreek} en \woord{algoritme}
+dus niet opgemerkt wordt. Het mag een schrale troost zijn dat de overige
+afbreekpunten wel goed zijn. De afbreekpatronen van Peter Vanroose
+maken er \woord{af-bree-kal-go-rit-me} van. Maar deze patronen zijn ook veel
+kleiner (d.w.z. minder in aantal), en het is dan ook niet vreemd dat ze
+het minder goed doen op dit soort enigszins vreemde woorden.
+
+Het moet opgemerkt worden dat er in het Nederlands (en bijv. ook in het
+Duits) gevallen van afbreking zijn, waarbij een woord veranderd wordt
+als het afgebroken wordt. Voorbeelden zijn:
+
+\texttt{omaatje} \textrightarrow\ \texttt{oma-/tje},
+\texttt{menuutje} \textrightarrow\ \texttt{menu-/tje},
+\texttt{cafeetje} \textrightarrow\ \texttt{café-/tje},
+\texttt{AOW'er} \textrightarrow\ \texttt{AOW-/er},
+\texttt{beëindigen}   \textrightarrow\ \texttt{be-/eindigen},
+waarbij \woord{/} de regelovergang aangeeft.
+\TeX's afbreekalgoritme heeft niet de mogelijkheid om dit automatisch
+te doen, en het kan dus ook niet met behulp van patronen weergegeven
+worden. Wel kun je hiervoor macro's gebruiken, bijvoorbeeld
+\begin{verbatim}
+oma\discretionary{-}{}{a}tje
+menu\discretionary{-}{}{u}tje
+caf\discretionary{é-}{}{ee}tje
+AOW\discretionary{-}{}{'}er
+be\discretionary{-}{e}{ë}indigen
+\end{verbatim}
+maar dan moet je dus voor deze woorden macro's gebruiken in plaats van
+het woord zelf.
+
+De eerste twee argumenten van \cmd{discretionary} worden gebruikt in
+geval van een afbreking: resp. het gedeelte vóór en na de regelovergang;
+het derde argument wordt gebruikt als er geen afbreking op dat punt
+plaatsvindt.
+
+Overigens, bij gebruik van het \texttt{babel} package kun je het laatste
+voorbeeld oplossen door `\verb|be"eindigen|' te schrijven.
+
+Met de huidige afbreekalgoritme en -patronen wordt \woord{omaatje}
+helemaal niet afgebroken, \woord{menuutje} als \woord{me-nuutje},
+\woord{cafeetje} als \woord{ca-feetje}, en \woord{beëindigen} als
+\woord{be-ëin-di-gen}, waarbij dus ten onrechte een trema op de
+\woord{e} kan blijven staan na de afbreking.
+
+Lua\TeX{} heeft een aangepast afbreekalgoritme dat dit wel
+kan\cite[Chapter 5, pp. 73--89]{luatex2025manual}, en dit kan dan ook in
+de patronen en uitzonderingslijst weergegeven worden, bijvoorbeeld
+\begin{verbatim}
+\hyphenation{menu{-}{}{u}tje}
+\end{verbatim}
+
+Ook OpenOffice.org/LibreOffice gebruiken het \TeX{} afbreekalgoritme via
+de \texttt{hyphen} component\footnote{\url{https://github.com/hunspell/hyphen}} van het programma \texttt{hunspell}\footnote{\url{https://hunspell.github.io}}. Hierin
+is ook het afbreekalgoritme aangepast om bovengenoemde speciale
+afbrekingen te kunnen doen\cite{nemeth2006hyphenation}. Het gebruikt wel
+een andere syntax voor deze patronen dan Lua\TeX{}, maar het idee is
+hetzelfde.
+Echter in de Nederlandse patronen wordt dit nog niet gebruikt voorzover
+ik weet. Wel in de Hongaarse. Hunspell is van oorsprong Hongaars
+(vandaar de naam) en László Németh heeft de uitbreiding van het
+algoritme in eerste instantie voor het Hongaars ontworpen, omdat het
+gewone algoritme daar niet zulke goede resultaten gaf. Maar het is
+natuurlijk ook bruikbaar voor andere talen.
+
+\section{========================}
+
+Victor zal op TEX-nl de tip geven om in het Celexbestand alle patronen 
+met een 5 erin te slopen zodat het bestand een redelijker afmeting krijgt.
+
+Originele files:
+
+
+
+% Github: \url{https://github.com/hyphenation/tex-hyphen}
+% https://github.com/hyphenation/tex-hyphen/blob/master/hyph-utf8/tex/generic/hyph-utf8/patterns/tex/hyph-nl.tex
+
+% CTAN: \url{https://ctan.org/tex-archive/language/hyph-utf8}
+% https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/tex/hyph-nl.tex
+
+% /usr/local/texlive/2025/texmf-dist/tex/generic/hyph-utf8/patterns/tex/hyph-nl.tex
+
+%hyph-nl.tex Version 1.1 November 1996
+%     - Copyright changed March 2000
+% PURPOSE: 8-bit hyphenation patterns for TeX based upon the new Dutch
+%          spelling, officially since 1 August 1996. These patterns follow
+%          the new hyphenation rules in the ‘Woordenlijst Nederlandse
+%          Taal, SDU Uitgevers, Den Haag 1995’ (the so called ‘Groene
+%          Boekje’) described in section 5.2 (Het afbreekteken).
+%
+%          The main differences with our earlier patterns based upon the
+%          CELEX dictionary are:
+%           (1) provide 8-bit patterns based upon the T1 character encoding
+%               (the encoding for DC/EC compatible TeX fonts)
+%           (2) don’t hyphenate if this results in a syllable of one letter
+%               before or after the hyphen (hence hyphens in a-drenaline,
+%               studi-o, mensa-pen and vide-oachtig are invalid)
+%           (3) handle words derived from other languages (‘bastaard
+%               woorden’) according to the new rules
+%
+%          Like the CELEX patterns these patterns don’t hyphenate:
+%           (4) in a changing syllable (menuutje can not be hyphenated as
+%               menu-tje)
+%           (5) in words that have different hyphenations according to
+%               there meaning (buur-tje/buurt-je)
+
+Gerard Kuiken?
+
+
+86 afbreeklijsten
+77 talen (Latijn: klassiek, modern/middeleeuws en liturgisch)
+
+Sebastian Fuchs meldt de vergadering dat de nieuwe woordenlijst door de TaalUnie is gecertificeerd. Dit betekent dat wij nu over een woordenlijst volgens de laatste spelling beschikken. Dit is dus een „groene” lijst. – Met deze lijst kunnen nu de afbreekpatronen aangemaakt worden.
+39ste NTG bijeenkomst
+https://www.ntg.nl/bijeen/39/verslag.pdf
+
+CELEX is ontwikkeld in een samenwerkend verband tussen de Universiteit van Nijmegen, het Instituut voor de Nederlandse Lexicologie (tegenwoordig het Instituut voor de Nederlandse Taal - INT), het Max Planck Instituut voor Psycholinguïstiek in Nijmegen en het Instituut voor Perceptie Onderzoek te Eindhoven.\footnote{\url{https://taalmaterialen.ivdnt.org/download/celex-2-nl/}}
+
+The Celex lexical database.
+Authors: Centre for Lexical Information (Nijmegen)
+Computer Fileccop. 1995 Release 2 : Dutch version 3.1, English version 2.5, German version 2.5.
+Nijmegen : Centre for Lexical Information, Max Planck Institute for Psycholinguistics, cop. 1995.
+Available
+Koninklijke Bibliotheek, Koninklijke Bibliotheek Magazijn Depot 02-2
+2164952
+
+
+NB: Dit was in de tijd dat wetenschappelijke artikelen en tijdschriften nog per post bezorgd werden, in echte enveloppen van papier.
+TeX-distributies kwamen op een magneetband (tape) en die moest je zelf configureren en compileren.
+
+Thesis op microfilm/microfiche. Library of Congress.
+
+trie size, niet op PC tenzij -5.
+
+% Bibliography
+
+%% \nocite{*}
+
+\bibliographystyle{myplainurl}
+\bibliography{nlpatronen}
+
+\end{document}
+
+
+ Centre for lexical Information (CELEX)
+
+Piet Tutelaers
+https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/tex/hyph-nl.tex
+OOk als txt files:
+
+exceptions
+https://ctan.org/tex-archive/language/hyph-utf8/tex/patterns/txt/hyph-nl.hyp.txt
+patterns
+https://ctan.org/tex-archive/language/hyph-utf8/tex/patterns/txt/hyph-nl.pat.txt
