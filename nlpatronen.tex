@@ -298,8 +298,12 @@ In de rest van het artikel zal ik eerst uitleggen hoe de afbreekpatronen
 eruit zien, hoe \TeX's afbreekalgoritme werkt, en hoe de patronen
 gebruikt worden in dat algoritme. Dan hoe ze gemaakt kunnen worden.
 Daarna zal ik beschrijven hoe de afbreekpatronen van Henk Penning en mij
-tot stand gekomen zijn, wat de beperkingen ervan waren, en hoe de
-verdere ontwikkeling tot de tegenwoordig gebruikte patronen is verlopen.
+de `CELEX' patronen) tot stand gekomen zijn, wat de beperkingen ervan
+waren, en hoe de verdere ontwikkeling tot de tegenwoordig gebruikte
+patronen is verlopen. De huidige patronen zoals die in de
+\TeX-distributies voorkomen, zijn door Piet Tutelaers gemaakt, en die
+zal ik dan ook als de Tutelaers patronen aanduiden.
+
 Om tenslotte te eindigen met enkele overpeinzingen (?????).
 
 \section{\TeX's afbreekalgoritme}
@@ -318,7 +322,7 @@ aangegeven kunnen worden.
 
 In de huidige uitzonderingslijst staat o.a.
 \texttt{wa-ter-staats-in-ge-ni-eur}, waar \woord{-} een mogelijk
-afbreekpunt aangeeft. Liangs algoritme met de huidige Nederlandse
+afbreekpunt aangeeft. Liangs algoritme met de Tutelaers
 afbreekpatronen zou de volgende afbreekpunten genereren:
 \texttt{wa-ter-staat-s-in-ge-ni-eur}, dus een onterecht afbreekpunt
 tussen \woord{t} en \woord{s}. Aan de andere kant staat het woord
@@ -350,7 +354,9 @@ Na het controleren van een woord in de uitzonderingslijst (waarbij
 alleen het gehele woord exact gecontroleerd wordt), komt het eigenlijke
 algoritme van Liang in beeld. Ik zal hier een beknopte uitleg van geven.
 
-We beginnen met de structuur van de patronen. Hier is zo'n patroon uit het huidige patronenbestand voor Nederlands (\texttt{hyph-nl.tex}): \texttt{.ge5r4e}
+We beginnen met de structuur van de patronen. Hier is zo'n patroon uit
+het Tutelaers patronenbestand voor Nederlands (\texttt{hyph-nl.tex}):
+\texttt{.ge5r4e}
 
 De \woord{.} aan het begin betekent dat dit patroon alleen van
 toepassing is aan het begin van een woord; op dezelfde manier kan er ook
@@ -404,7 +410,7 @@ algoritme beschikbaar waarmee je kunt experimenteren\footnote{Zie bijv.
   (aangepast) gebruikt heb voor de voorbeelden in dit artikel.}.
 
 In onderstaand voorbeeld heb ik het woord \woord{afbreken} door het
-algoritme met de huidige Nederlandse patronen gehaald. Dit geeft het
+algoritme met de Tutelaers patronen gehaald. Dit geeft het
 volgende resultaat waarbij ik de alleen de patronen die passen weergeef.
 Ik heb spaties tussen de letters gezet om plaats te maken voor de
 cijfers.
