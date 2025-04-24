@@ -684,6 +684,171 @@ doen, is dat je dan tussendoor de gegenereerde woordenlijst met de
 indicatie van foute en gemiste afbreekpunten kunt inspecteren.
 Als je maximale controle wilt, kun je het beste in elke run één niveau doen.
 
+\section{Een testrun van \texttt{patgen}}
+\label{sec:run}
+
+In deze sectie geef ik de resultaten van een testrun, met een
+speelgoedvoorbeeld. Omdat ik geen Nederlandse woordenlijst met
+afbreekpunten heb, heb ik hiervoor het kleine woordenlijstje van de
+uitzonderingen bij de Nederlandse patronen genomen. Je vindt deze achter
+het commando \cmd{hyphenation} in het Nederlandse
+afbreekbestand\footnote{\url{https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/tex/hyph-nl.tex}
+of in je lokale \TeX-installatie onder zoiets als
+\texttt{.../hyph-utf8/patterns/tex/hyph-nl.tex}}. Dit bevat 40
+afgebroken woorden, o.a. het hier al eerder besproken
+\woord{wa-ter-staats-in-ge-ni-eur}.
+
+Ik gebruik als voorbeeld de parameters zoals Petr Sojka die gebruikt
+heeft en die de meest correcte patronen voor het Tsjechisch
+opleverde\cite[Table 6]{sojka1995quovadis}\cite[Table
+2]{sojka2021czechoslovak}. Alleen geef ik niveaus 1 en 2 op, terwijl
+Sojka, één niveau per run doet.
+
+De aanroep van \texttt{patgen} krijgt 4 bestandsnamen mee:
+\begin{enumerate}
+\item de woordenlijst met afbreektekens
+\item een patronenbestand om mee te beginnen (mag leeg zijn)
+\item Het bestand waar de gegenereerde patronen naar geschreven worden
+\item Een `\emph{translate}' bestand dat het alfabet aangeeft.
+\end{enumerate}
+Het laatste is nodig als je andere letters dan a t/m z gebruikt,
+bijvoorbeeld letters met diacritische tekens of Griekse letters. Ons
+bestand bevat alleen a t/m z dus laten we dit leeg. Omdat we in de run
+met niveau 1 beginnen, starten we ook met een leeg patronenbestand.
+
+\begingroup
+\small
+\begin{verbatim}
+PATGEN-RUN $ patgen dutch.hyp /dev/null pat.out /dev/null
+This is PATGEN, Version 2.4 (TeX Live 2025)
+left_hyphen_min = 2, right_hyphen_min = 3, 26 letters
+0 patterns read in
+pattern trie has 256 nodes, trie_max = 256, 0 outputs
+hyph_start, hyph_finish: 1 2
+pat_start, pat_finish: 1 3
+good weight, bad weight, threshold: 1 5 1
+processing dictionary with pat_len = 1, pat_dot = 0
+
+0 good, 0 bad, 106 missed
+0.00 %, 0.00 %, 100.00 %
+0 patterns, 256 nodes in count trie, triec_max = 256
+2 good and 12 bad patterns added (more to come)
+finding 4 good and 0 bad hyphens, efficiency = 2.00
+pattern trie has 256 nodes, trie_max = 256, 2 outputs
+processing dictionary with pat_len = 1, pat_dot = 1
+
+4 good, 0 bad, 102 missed
+3.77 %, 0.00 %, 96.23 %
+0 patterns, 256 nodes in count trie, triec_max = 256
+2 good and 14 bad patterns added (more to come)
+finding 4 good and 0 bad hyphens, efficiency = 2.00
+pattern trie has 256 nodes, trie_max = 256, 6 outputs
+processing dictionary with pat_len = 2, pat_dot = 1
+
+8 good, 0 bad, 98 missed
+7.55 %, 0.00 %, 92.45 %
+64 patterns, 320 nodes in count trie, triec_max = 431
+25 good and 22 bad patterns added (more to come)
+finding 36 good and 0 bad hyphens, efficiency = 1.44
+pattern trie has 303 nodes, trie_max = 324, 7 outputs
+processing dictionary with pat_len = 2, pat_dot = 0
+
+44 good, 0 bad, 62 missed
+41.51 %, 0.00 %, 58.49 %
+73 patterns, 329 nodes in count trie, triec_max = 453
+10 good and 57 bad patterns added (more to come)
+finding 33 good and 0 bad hyphens, efficiency = 3.30
+pattern trie has 330 nodes, trie_max = 445, 10 outputs
+processing dictionary with pat_len = 2, pat_dot = 2
+
+77 good, 0 bad, 29 missed
+72.64 %, 0.00 %, 27.36 %
+66 patterns, 322 nodes in count trie, triec_max = 410
+6 good and 52 bad patterns added (more to come)
+finding 9 good and 0 bad hyphens, efficiency = 1.50
+pattern trie has 345 nodes, trie_max = 445, 20 outputs
+processing dictionary with pat_len = 3, pat_dot = 1
+
+86 good, 0 bad, 20 missed
+81.13 %, 0.00 %, 18.87 %
+11 patterns, 277 nodes in count trie, triec_max = 278
+5 good and 2 bad patterns added (more to come)
+finding 9 good and 0 bad hyphens, efficiency = 1.80
+pattern trie has 352 nodes, trie_max = 445, 20 outputs
+processing dictionary with pat_len = 3, pat_dot = 2
+
+95 good, 0 bad, 11 missed
+89.62 %, 0.00 %, 10.38 %
+8 patterns, 271 nodes in count trie, triec_max = 271
+1 good and 4 bad patterns added (more to come)
+finding 4 good and 0 bad hyphens, efficiency = 4.00
+pattern trie has 358 nodes, trie_max = 445, 20 outputs
+processing dictionary with pat_len = 3, pat_dot = 0
+
+99 good, 0 bad, 7 missed
+93.40 %, 0.00 %, 6.60 %
+17 patterns, 279 nodes in count trie, triec_max = 309
+2 good and 12 bad patterns added (more to come)
+finding 3 good and 0 bad hyphens, efficiency = 1.50
+pattern trie has 373 nodes, trie_max = 464, 20 outputs
+processing dictionary with pat_len = 3, pat_dot = 3
+
+102 good, 0 bad, 4 missed
+96.23 %, 0.00 %, 3.77 %
+16 patterns, 288 nodes in count trie, triec_max = 289
+1 good and 13 bad patterns added (more to come)
+finding 1 good and 0 bad hyphens, efficiency = 1.00
+pattern trie has 387 nodes, trie_max = 464, 23 outputs
+72 nodes and 15 outputs deleted
+total of 54 patterns at hyph_level 1
+
+pat_start, pat_finish: 1 3
+good weight, bad weight, threshold: 1 5 1
+processing dictionary with pat_len = 1, pat_dot = 0
+
+103 good, 0 bad, 3 missed
+97.17 %, 0.00 %, 2.83 %
+0 patterns, 256 nodes in count trie, triec_max = 256
+0 good and 27 bad patterns added
+finding 0 good and 0 bad hyphens
+pattern trie has 315 nodes, trie_max = 464, 11 outputs
+processing dictionary with pat_len = 1, pat_dot = 1
+
+103 good, 0 bad, 3 missed
+97.17 %, 0.00 %, 2.83 %
+0 patterns, 256 nodes in count trie, triec_max = 256
+0 good and 27 bad patterns added
+finding 0 good and 0 bad hyphens
+pattern trie has 315 nodes, trie_max = 464, 14 outputs
+0 nodes and 6 outputs deleted
+total of 0 patterns at hyph_level 2
+hyphenate word list? y
+writing pattmp.2
+
+103 good, 0 bad, 3 missed
+97.17 %, 0.00 %, 2.83 %
+\end{verbatim}
+\endgroup
+
+We zien hier dat in deze run 11 passes worden gedaan (aangegeven door
+`\texttt{processing dictionary}'), waarvan 9 op niveau 1 en 2 op niveau 2.
+Hierbij is \verb|pat_len| de lengte van de patronen in deze pass,
+\verb|pat_dot| geeft de positie van het afbreekpunt in het patroon aan.
+Aan het eind van niveau 1 zijn er 54 patronen gevonden, met 103 goede
+(97\%), 0 slechte en 3 gemiste afbreekpunten. Behoorlijk goed! De
+behandeling van niveau 2 (2 passes) levert echter niets nieuws op, dus
+die hadden we net zo goed weg kunnen laten. Dit komt in dit simpele
+voorbeeld natuurlijk omdat niveau 2 (zoals alle even niveaus) bedoeld is
+om slechte afbreekpunten te elimineren, en niveau 1 had geen slechte
+afbreekpunten. Het ergste wat er had kunnen gebeuren was dat dit niveau ten
+onrechte een goed afbreekpunt geëlimineerd zou hebben.
+
+In de gegenereerde woordenlijst kunnen we kijken wat de gemiste
+afbreekpunten zijn. En we zien daat bijvoorbeeld
+\woord{wa*ter-staats*in*ge*ni*eur}, dus het afbreekpunt tussen
+\texttt{water} en \texttt{staats} is gemist. We zouden dan kunnen proberen met
+een run op niveau 3 de gemiste afbreekpunten er nog bij te krijgen.
+
 \section{========================}
 
 Victor zal op TEX-nl de tip geven om in het Celexbestand alle patronen 
