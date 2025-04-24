@@ -294,6 +294,25 @@ waarbij een regelovergang 2 bytes is en nehyph2.tex in Unix formaat met
 
 Tenslotte heeft Gerard Kuiken nog afbreekpatronen voor het Nederlands gemaakt. Voor zover ik weet zijn die niet in een distributie terecht gekomen. Hij heeft ze gedeeld op de TEX-NL mailing list  onder de naam \texttt{NLHYPHEN.MAX}, o.a. in een bericht op 28 juli 1998, waar hij versie 1.10 deelt. Het archief van TEX-NL uit die tijd is, voor zover ik weet, verdwenen, maar ik had zelf een kopie van dit bericht op mijn eigen computer gearchiveerd.
 
+Voor de statistieken is er in tabel~\ref{tab:patronen} een overzicht van de verschillende sets Nederlandse patronen. Ter vergelijking de Engelse erbij.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Bestand} & \textbf{Aantal}   & \textbf{Grootte} \\
+                     & \textbf{patronen} &   \textbf{(kB)}   \\
+    \midrule
+    CELEX     &  7928 & 51  \\
+    Tutelaers & 12724 & 83  \\
+    Vanroose  &   326 & 1,7 \\
+    Kuiken    &  5786 & 46  \\
+    \TeX{} (Engels) & 4447 & 27 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Overzicht van afbreekpatronen}
+  \label{tab:patronen}
+\end{table}
 In de rest van het artikel zal ik eerst uitleggen hoe de afbreekpatronen
 eruit zien, hoe \TeX's afbreekalgoritme werkt, en hoe de patronen
 gebruikt worden in dat algoritme. Dan hoe ze gemaakt kunnen worden.
