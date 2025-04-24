@@ -526,6 +526,137 @@ algoritme in eerste instantie voor het Hongaars ontworpen, omdat het
 gewone algoritme daar niet zulke goede resultaten gaf. Maar het is
 natuurlijk ook bruikbaar voor andere talen.
 
+
+\section{\texttt{Patgen}: patroongeneratie}
+\label{sec:patgen}
+
+Het tweede deel van Liangs proefschrift\cite[hoofdstuk
+4]{liang1983thesis} beschrijft hoe je patronen kunt genereren uit een
+lijst met afgebroken woorden (d.w.z., woorden met afbreekstreepje op de
+juiste plaats). Dit is ook de manier waarop \TeX's standaard
+afbreekpatronen voor het Engels gemaakt zijn.
+
+Het oorspronkelijke programma \texttt{patgen} dat Frank Liang schreef
+was bedoeld voor \TeX82, wat nog met 7-bit tekens werkte. Het kent
+alleen de letters a t/m z (hoofdletters worden naar kleine letters
+omgezet).
+
+Vanwege de internationale vraag naar faciliteiten voor andere talen,
+bracht Knuth in \TeX{} versie 3.0 de mogelijkheid om fonts met
+internationale alfabetten te ondersteunen, en ook om meerdere talen
+tegelijk aan boord te hebben en zelf binnen een document te kunnen
+wisselen. Daarom werkt deze versie intern met 8-bit tekens. 
+Deze versie kwam in januari 1990 beschikbaar. Maar \texttt{patgen} kon
+hier nog niet mee werken, In November 1991 heeft Peter Breitenlohner
+\texttt{patgen} aangepast zodat het ook met 8-bit tekens kan werken, en
+dus ook andere letters dan a t/m z aankan. Deze versie kan met diverse
+alfabetten werken zolang er niet meer dan 243 tekens in zitten. (256
+tekens in 8 bits, minus de cijfers en de tekens \woord{-}, \woord{*} en
+\woord{.} of vervangende tekens voor de laatste drie).
+
+Het algoritme is verder in principe hetzelfde.
+
+De beschrijving van de oorspronkelijk versie staat in Frank Liangs
+proefschrift\cite[hoofdstuk 4]{liang1983thesis}, waarvan ik vind dat die
+best lastig te begrijpen is, en voor de nieuwe versie is er een tutorial
+van Yannis Haralambous\cite{haralambous2021patgen}. Dit tutorial vertelt
+alleen hoe je het programma moet gebruiken, niet hoe het van binnen
+werkt.
+
+David Anto\v{s} schreef een herimplementatie van de \texttt{patgen} in
+C++\cite{xantos2001userguide}, die ook Unicode aankan en en zijn
+beschrijving over de werking ervan vind ik veel duidelijker. Zijn
+afstudeerverslag\cite{xantos2001thesis} legt de werking nog
+gedetailleerder en duidelijker uit. Zijn versie heeft wel wat extra
+uitbreidingen vergeleken met \texttt{patgen}, maar voor het begrijpen is
+dat geen probleem. Er is ook nog een conferentie-artikel over dit
+programma\cite{xantos2001pattern}.
+
+Ik zal hier in het kort de werking schetsen. Het gaat te ver om in dit
+artikel dit gedetailleerd te doen. Daarvoor kun je bovengenoemde
+literatuur gebruiken.
+
+Om de patronen te genereren met \texttt{patgen} heb je een woordenlijst
+nodig met afbreekpunten, op dezelfde manier als de uitzonderingslijst
+van het commando \cmd{hyphenation}. \texttt{Patgen} vereist wel dat er
+één woord per regel staat.
+
+Je haalt dit bestand dan door \texttt{patgen} heen, en dit gaat hier
+patronen uithalen. Een patroon is in principe een substring van zo'n
+woord. Elk patroon wordt dan op de hele lijst losgelaten en de
+afbreekpunten die hieruit komen worden vergeleken met de ingevoerde
+afbreekpunten. Er zijn 3 mogelijkheden:
+\begin{itemize}
+\item Een bestaand afbreekpunt wordt gevonden. Dit is de ideale situatie.
+\item Een bestaand afbreekpunt wordt gemist. Jammer.
+\item Het patroon vind een onjuist afbreekpunt. Dit wil je voorkomen.
+\end{itemize}
+Het programma telt nu hoeveel goede en slechte afbreekpunten het patroon
+genereert en met een formule waarvan de parameters door de gebruiker
+ingevoerd zijn wordt dan gekeken of het patroon geaccepteerd wordt of
+verworpen. Het criterium is:
+\[w_g * g - w_b * b \ge D \]
+Hierbij zijn $g$ en $b$ het aantal goede, resp. slechte afbreekpunten
+die het patroon oplevert; $w_g$ en $w_b$ zijn bijbehorende
+gewichtsfactoren en $D$ is de drempelwaarde. Als aan de vergelijking
+voldaan is, wordt het patroon geaccepteerd.
+
+Het kiezen van deze getallen is natte-vingerwerk. Meestal moet je maar
+wat proberen en dan proberen zo aan te passen dat de uitkomst beter
+wordt. Je kunt ook kijken wat anderen gedaan hebben en proberen of die
+getallen goed werken. Liang geeft de getallen die hij gebruikt heeft
+voor de standaard patronen voor \TeX.
+
+Ook het tutorial van Haralambous\cite{haralambous2021patgen} geeft de
+parameters die hij gebruikt heeft.
+
+Een aantal artikelen van Petr Sojka et al.\cite{sojka1995hyphenation,
+  sojka1995quovadis, sojka2019unreasonable, sojka2021czechoslovak} geven
+o.a. de effecten van verschillende keuzes van de parameters op de
+gegenereerde patronen weer bij het genereren van Tsjecho-Slovaakse
+patronen. Dit kan ook nuttig zijn bij het kiezen van de parameters.
+
+De parameters die gebruikt zijn voor het genereren van de Tutelaers patronen zijn te vinden in \cite[Tabel 1]{tutelaers1993patronen}.
+
+Behalve de bovengenoemde parameters moeten ook nog de minimale en
+maximale patroonlengte opgegeven worden. En verder welke niveaus
+behandeld moeten worden (dit zijn de cijfers 1 t/m 9 in de patronen). Je
+geeft een minimum en een maximum niveau op.
+
+De aangegeven niveaus worden dan één voor één behandeld, van laag naar hoog.
+Binnen een niveau worden dan een aantal passes over de woordenlijst gemaakt, voor de
+verschillende patroonlengtes en posities van het afbreekpunt in een patroon.
+waarbij de patronen verfijnd
+worden. Tussen de niveaus door wordt opnieuw de waarden van de
+gewichtsfactoren, de drempelwaarde en de minimale en maximale
+patroonlengte gevraagd.
+
+De even niveaus zijn bedoeld om verkeerde afbreekpunten te onderdrukken,
+zoals in het begin van dit artikel (sectie `\TeX's afbreekalgoritme')
+beschreven is. De betekenis van `goed' en `slecht' wordt in deze niveaus
+omgedraaid: een goed patroon is een patroon dat verkeerde afbreekpunten
+onderdrukt, en een patroon is slecht als het een geldig afbreekpunt
+onderdrukt.
+
+Aan het eind worden de goede patronen naar een bestand geschreven. Het
+is ook mogelijk om de woordenlijst zoals die uit het algoritme komt ook
+naar een bestand te laten schrijven. Hierin worden de terecht gevonden
+afbreekpunten met een \woord{*} aangegeven, de foutieve met een
+\woord{.} en de gemiste met een \woord{-}.
+
+Het is gebruikelijk dat de patronen in deze eerste run van
+\texttt{patgen} nog niet goed zijn. Daarom kan een volgende run gemaakt
+worden waarbij de patronen uit de vorige run als invoer gebruikt worden.
+Dit levert dan (hopelijk) verbeterde patronen op. Dit proces kan een
+aantal keren herhaald worden. Bij opeenvolgende runs moeten de niveaus
+oplopend zijn.
+
+Het voordeel van het maken van veschillende runs in plaats van
+\texttt{patgen} alles in één run (met verschillende niveaus) te laten
+doen, is dat je dan tussendoor de gegenereerde woordenlijst met de
+indicatie van foute en gemiste afbreekpunten kunt inspecteren.
+Als je maximale controle wilt, kun je het beste in elke run één niveau doen.
+
 \section{========================}
 
 Victor zal op TEX-nl de tip geven om in het Celexbestand alle patronen 
