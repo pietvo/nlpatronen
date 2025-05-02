@@ -885,6 +885,108 @@ afbreekpunten zijn. En we zien dat bijvoorbeeld
 \texttt{water} en \texttt{staats} is gemist. We zouden dan kunnen proberen met
 een run op niveau 3 de gemiste afbreekpunten er nog bij te krijgen.
 
+\section{De CELEX patronen}
+\label{sec:celex}
+
+Bij het departement Informatica op de Universiteit Utrecht, waar ik een
+flink deel van mijn leven heb doorgemaakt, werd \TeX{} snel populair
+toen wij daar onze eigen computers kregen. In eerste instantie vooral
+voor de wetenschappelijke rapporten, maar ook voor collegedictaten,
+studiegidsen e.d. die vaak in het Nederlands waren. Dit gaf problemen
+omdat er geen Nederlandse afbreekpatronen waren. Henk Penning
+(systeembeheerder) en ik (verantwoordelijk voor de \TeX-installatie)
+zijn toen gaan kijken of we Nederlandse afbreekpatronen konden
+genereren.
+
+In het \TeX{}book wordt vermeld dat in het proefschrift van Frank Liang
+beschreven wordt hoe je de patronen maakt (``how to compute tables by
+which \TeX{} will be able to reconstruct most of the hyphens
+\ldots'')\cite[p. 449]{knuthtexbook}. Ook zullen we waarschijnlijk
+ergens op een \TeX{} mailing list gelezen hebben dat je hiervoor het
+programma \texttt{patgen} moesten gebruiken. Echter de enige handleiding
+van \texttt{patgen} was op dat moment te vinden in Liangs proefschrift.
+
+Bedenk wel, dit was in de tijd dat wetenschappelijke artikelen en
+tijdschriften nog per post bezorgd werden, in echte papieren enveloppen.
+Amerikaanse proefschriften werden standaard op microfilm of microfiche
+gezet door University Microfilms (tegenwoordig ProQuest LLC). De
+Amerikaanse Library of Congress zet nog steeds proefschriften op
+microfilm/microfiche en heeft er meer dan een miljoen in huis.
+
+Om een proefschrift te krijgen kon je dit bij University Microfilms
+bestellen en die maakten er dan een afdruk van. Een soort \emph{printing
+  on demand avant la lettre}. Wij hebben het proefschrift van Liang toen
+besteld en het bestudeerd.
+
+Voor de input van \texttt{patgen} heb je een woordenlijst met
+afbreekpunten nodig zoals hiervoor aangegeven. Ik denk dat Henk Penning
+erachter gekomen was dat CELEX in Nijmegen zo'n woordenlijst
+had\cite{celex1995cdrom}, maar deze was niet gratis. Wij hebben toen
+toestemming gekregen om deze lijst te gebruiken voor het genereren van
+de patronen, maar nergens anders voor. De gegenereerde patronen hebben
+ook het copyright op CELEX staan. Vandaar dat ik deze de CELEX patronen
+heb genoemd. Ik weet niet meer of de copyright vermelding een voorwaarde
+van CELEX was voor het gebruik, of dat de patronen als een bewerking van
+de woordenlijst beschouwd worden en daarom onder het oorspronkelijke
+auteursrecht vallen. Tegenwoordig zou deze kwestie waarschijnlijk onder
+het databankenrecht vallen, maar dat bestond indertijd nog niet als
+apart recht. Maar ik ben geen jurist, dus neem mijn woorden met een
+korreltje zout.
+
+CELEX is een uitgebreide database over Nederlandse (en later ook Duitse
+en Engelse) woorden, ontwikkeld door het \emph{Centre for Lexical
+  Information}, een samenwerkingsverband tussen de Universiteit van
+Nijmegen, het Instituut voor de Nederlandse Lexicologie (tegenwoordig
+het Instituut voor de Nederlandse Taal - INT), het Max Planck Instituut
+voor Psycholinguïstiek in Nijmegen en het Instituut voor Perceptie
+Onderzoek te
+Eindhoven.\footnote{\url{https://taalmaterialen.ivdnt.org/download/celex-2-nl/}}
+De lijst met afbrekingen is een onderdeel daarvan.
+
+Henk en ik hebben een aantal dagen samen achter een terminal gezeten om
+met de parameters voor \texttt{patgen} te experimenteren, en hieruit
+zijn uiteindelijk de CELEX patronen ontstaan. In die tijd hadden we nog
+\TeX{}82, dus met 7-bit tekens, en bovendien kon \texttt{patgen} toen
+alleen met de letters a t/m z werken, dus we konden alleen patronen
+zonder diacritische tekens genereren. Deze patronen hebben een aantal
+jaren dienst gedaan in de Nederlandse \TeX{}-installaties.
+
+De parameters voor \texttt{patgen} die we gebruikt hebben zijn helaas
+niet bewaard gebleven.
+
+Een interessant bijverschijnsel bij het genereren van de patronen was,
+dat we bij het inspecteren van foute en gemiste afbreekpunten ontdekten
+dat sommige veroorzaakt werden door fouten in de woordenlijst in plaats
+van fouten in de gegenereerde patronen. De patronen leggen in feite de
+regelmatigheden in de afbrekingen weer, en fouten verstoren die
+regelmaat. We konden deze fouten corrigeren en hebben de correcties weer
+aan CELEX teruggegeven.
+
+Bij het samenstellen van een \TeX{} formaat voor de PC (indertijd nog
+met MSDOS) bleek dat ze te groot waren voor het geheugen dat een PC had.
+
+Uit het verslag van de NTG bijeenkomst 11 mei 1989\cite[p. 6]{ntg1989mei11}:
+
+\begin{QT}
+  \textbf{Werkgroep 13 NL Nederlandstalige TEX}
+
+  \noindent\textbf{1. Afbreekpatronen}
+
+  De CELEX afbreekpatronen zijn op dit moment beschikbaar. De
+  patronenfile is zo danig groot dan ze niet voor de PC geschikt is en
+  zelfs bij andere systemen een aanpassing van de \texttt{tree\_size}
+  (naar 11.000) noodzakelijk maken. TEX dient i.h.a. opnieuw aangemaakt
+  te worden. De file is Public Domain (de kop van de file vermeldt wel
+  enige restricties).
+\end{QT}
+
+Daarom is er een beperkte versie gemaakt, waarbij alle patronen die een
+\woord{5} bevatten verwijderd zijn. Dit heeft tot gevolg dat er
+afbreekpunten gemist worden, maar er ontstaan hierdoor geen extra
+ongewenste afbreekpunten.
+Dit is het hierbovengenoemde bestand \texttt{nehyph1.tex}. Tegenwoordig
+zijn dergelijke geheugenbeperkingen niet meer relevant.
+
 \section{========================}
 
 (Aantekeningen. Het gedeelte hieronder moet nog geschreven worden)
