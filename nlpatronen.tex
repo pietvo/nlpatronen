@@ -8,7 +8,6 @@ realfonts,
 \usepackage[scaled=.8]{DejaVuSansMono}
 
 % load packages. Please check whether you really need them.
-%\usepackage{url}
 \usepackage{booktabs}
 \usepackage{mflogo}
 \usepackage{boxedminipage}
@@ -18,9 +17,6 @@ realfonts,
 \usepackage{xcolor}
 
 \usepackage{hyperref}
-%\usepackage{multicol}
-%\usepackage[style=base]{subcaption}
-%\usepackage[round]{natbib}
 
 \setupArticle{      % Use {} if argument contains comma's!
 % titel
@@ -47,11 +43,9 @@ realfonts,
 
 \newcommand{\bs}{\symbol{'134}}
 \newcommand{\cmd}[1]{\texttt{\def\{{\char`\{}\def\}{\char`\}}\bs#1}}
-\newcommand{\MetaType}{\textsc{MetaType}}
-\newcommand{\textrace}{{\TeX}\-\textsc{trace}}
-\newcommand{\repeatfootnote}[1]{\textsuperscript{\footnotesize\ref*{#1}}}
 \newcommand{\meta}[1]{⟨\emph{#1}⟩}
 \newcommand\woord[1]{`\texttt{#1}'}
+\newcommand\LuaTeX{Lua\TeX}
 \newenvironment{QT}
   {\par\smallskip\noindent
     \raisebox{-0.4\height}[0pt][0pt]{\color{gray}\Huge``~}\hrulefill\par
@@ -77,7 +71,7 @@ Opmerkelijk is deze zin in het proefschrift van Frank Liang, die het
 afbreekalgoritme voor \TeX{} ontwikkeld heeft: ``One necessary component
 of the system is a computer-based algorithm for hyphenating English
 words.''\cite[p.~1]{liang1983thesis}. Let op het woord `English'.
- 
+
 Er was een mogelijkheid om de afbreekregels te vervangen door die van
 een andere taal, maar dan had je een nieuw \TeX{} programma daarvoor
 nodig (strikt gesproken een nieuw `format'). Knuth ontwikkelde \TeX{} in
@@ -138,7 +132,7 @@ Nederlandse style files.''
 Maar, let op: in de vergadering van de werkgroep op 9 november 1989 wordt gesteld:\cite{werkgroep13-1990verslag}\\
 \begin{quote}
   2.2 Afbreekpatronen\\
-  Dit gaat buiten de werkgroep om. 
+  Dit gaat buiten de werkgroep om.
 \end{quote}
 
 \TeX{}Hax is een mailing list van TUG, die al sinds 1986 bestaat.
@@ -239,7 +233,7 @@ is. Of dit het bovengenoemde \texttt{NEHYPH.TEX} is weet ik niet. Ik zal
 het resultaat van ons werk in dit artikel aanduiden als de CELEX
 patronen, om redenen die verderop duidelijk gemaakt worden.
 
-Henk Penning is helaas een paar jaar geleden veel te jong overleden. Ik
+Henk Penning is helaas in 2019 veel te jong overleden. Ik
 moet het daarom met mijn herinnering doen.
 
 Ook op de ftp server van Informatica op de Universiteit Utrecht
@@ -249,7 +243,7 @@ Ook op de ftp server van Informatica op de Universiteit Utrecht
 ``The following listing is the INDEX file in the TEX subdirectory. For
 information contact Piet van Oostrum \texttt{<piet@cs.ruu.nl>}''
 
-%\verb|-r--r--r--    1 henkp     archive     30763 Jun 15 12:22 hyphen.dutch.Z| 
+%\verb|-r--r--r--    1 henkp     archive     30763 Jun 15 12:22 hyphen.dutch.Z|
 \begin{verbatim}
 ...
 ... henkp 30763 Jun 15 12:22 hyphen.dutch.Z
@@ -292,7 +286,14 @@ verklaren doordat de bestanden op de diskettes in MSDOS formaat zijn
 waarbij een regelovergang 2 bytes is en nehyph2.tex in Unix formaat met
 1 byte per regelovergang.
 
-Tenslotte heeft Gerard Kuiken nog afbreekpatronen voor het Nederlands gemaakt. Voor zover ik weet zijn die niet in een distributie terecht gekomen. Hij heeft ze gedeeld op de TEX-NL mailing list  onder de naam \texttt{NLHYPHEN.MAX}, o.a. in een bericht op 28 juli 1998, waar hij versie 1.10 deelt. Het archief van TEX-NL uit die tijd is, voor zover ik weet, verdwenen, maar ik had zelf een kopie van dit bericht op mijn eigen computer gearchiveerd.
+Tenslotte heeft Gerard Kuiken nog afbreekpatronen voor het Nederlands
+gemaakt. Voor zover ik weet zijn die niet in een distributie terecht
+gekomen. Hij heeft ze gedeeld op de TEX-NL mailing list onder de naam
+\texttt{NLHYPHEN.MAX}, o.a. in een bericht op 28 juli 1998, waar hij
+versie 1.10 deelt. Het archief van TEX-NL uit die tijd is, voor zover ik
+weet, verdwenen, maar ik had zelf een kopie van dit bericht op mijn
+eigen computer gearchiveerd. Deze patronen heeft hij met de hand
+gemaakt.
 
 Voor de statistieken is er in tabel~\ref{tab:patronen} een overzicht van de verschillende sets Nederlandse patronen. Ter vergelijking de Engelse erbij.
 
@@ -345,7 +346,7 @@ afbreekpunt aangeeft. Liangs algoritme met de Tutelaers
 afbreekpatronen zou de volgende afbreekpunten genereren:
 \texttt{wa-ter-staat-s-in-ge-ni-eur}, dus een onterecht afbreekpunt
 tussen \woord{t} en \woord{s}. Aan de andere kant staat het woord
-\texttt{staats-in-ge-ni-eur} niet in de uitzonderingen lijst, en als je
+\texttt{staats-in-ge-ni-eur} niet in de uitzonderingslijst, en als je
 dit woord zou gebruiken bestaat de kans dat \TeX{} het afbreekt tussen
 de \woord{t} en de \woord{s}. Nu is dit een woord dat niet zo gauw
 gebruikt zal worden, dus zo erg is dit niet. Trouwens, op de site van de
@@ -415,7 +416,7 @@ nodes staan de cijfers van de patronen opgeslagen. Door vanaf het begin
 door de boom te wandelen en de volgende letter als index te gebruiken,
 controleer je efficiënt welke patronen passen.
 
-In de \TeX() implementatie wordt de \emph{trie} dan nog gecompactificeerd in een lineaire structuur, maar het gaat te ver voor dit artikel om dit te beschrijven en het is ook irrelevant voor de rest van het verhaal.
+In de \TeX-implementatie wordt de \emph{trie} dan nog gecompactificeerd in een lineaire structuur, maar het gaat te ver voor dit artikel om dit te beschrijven en het is ook irrelevant voor de rest van het verhaal.
 
 Een uitgebreidere uitleg kun je vinden in appendix H van het
 \TeX{}book\cite{knuthtexbook}. En als je de details wilt weten dan moet
@@ -438,11 +439,11 @@ cijfers.
 . a f b r e k e n .
 . a4
 . a f3
-   4f b 
-     1b 
+   4f b
+     1b
      3b r4
-           1k e 
-               4n . 
+           1k e
+               4n .
   ---------------
    4 3   4 1   4
   a f-b r e-k e n
@@ -460,7 +461,7 @@ is zelfs nog iets sterker. Voor \woord{br} wordt altijd afgebroken en
 erna nooit; er zitten geen patronen in die nog sterker zijn.
 
 Let op: deze patronen zijn gegenereerd (zie verderop); er is dus niet
-over nagedacht, in tegenstelling tot de patronen van Peter Vanroose.
+over nagedacht, in tegenstelling tot de patronen van Peter Vanroose en Gerard Kuiken.
 
 Dan nu de vraag waarom \woord{staatsingenieur} niet goed wordt
 afgebroken maar \woord{staatsinrichting} wel. Ik zal niet alle patronen
@@ -483,8 +484,9 @@ De 4 annuleert de 1. Bij \woord{staatsingenieur} of
 \end{verbatim}
 
 Overigens breken zowel de CELEX patronen en die van Peter Vanroose
-\woord{staatsingenieur} op dezelfde manier verkeerd af. De CELEX
-patronen breken \woord{staatsinrichting} goed af, maar die van Peter
+\woord{staatsingenieur} op dezelfde manier verkeerd af.
+De patronen van Gerard Kuiken doen het wel goed, maar die hebben dan ook een patroon \woord{2s3ingeni}.
+De CELEX patronen en die van Gerard Kuiken breken \woord{staatsinrichting} goed af, maar die van Peter
 Vanroose maken hier foutief \woord{staat-sin-rich-ting} van.
 
 Het is enigszins triest dat het woord \woord{afbreekalgoritme}
@@ -494,7 +496,7 @@ dus niet opgemerkt wordt. Het mag een schrale troost zijn dat de overige
 afbreekpunten wel goed zijn. De afbreekpatronen van Peter Vanroose
 maken er \woord{af-bree-kal-go-rit-me} van. Maar deze patronen zijn ook veel
 kleiner (d.w.z. minder in aantal), en het is dan ook niet vreemd dat ze
-het minder goed doen op dit soort enigszins vreemde woorden.
+het minder goed doen op dit soort ongebruikelijke woorden.
 
 Het moet opgemerkt worden dat er in het Nederlands (en bijv. ook in het
 Duits) gevallen van afbreking zijn, waarbij een woord veranderd wordt
@@ -531,20 +533,24 @@ Met de huidige afbreekalgoritme en -patronen wordt \woord{omaatje}
 helemaal niet afgebroken, \woord{menuutje} als \woord{me-nuutje},
 \woord{cafeetje} als \woord{ca-feetje}, en \woord{beëindigen} als
 \woord{be-ëin-di-gen}, waarbij dus ten onrechte een trema op de
-\woord{e} kan blijven staan na de afbreking.
+\woord{e} kan blijven staan na de afbreking. Dit laatste komt door de
+aanwezigheid van het patroon \woord{3ë}. Als we dit handmatig
+verwijderen wordt de afbreking \woord{beëin-di-gen}, wat in ieder geval
+beter is.
 
-Lua\TeX{} heeft een aangepast afbreekalgoritme dat dit wel
+\LuaTeX{} heeft een aangepast afbreekalgoritme dat dit wel
 kan\cite[Chapter 5, pp. 73--89]{luatex2025manual}, en dit kan dan ook in
 de patronen en uitzonderingslijst weergegeven worden, bijvoorbeeld
 \begin{verbatim}
 \hyphenation{menu{-}{}{u}tje}
 \end{verbatim}
+Jammer genoeg hebben PDF\TeX{} en \XETEX{} dit niet.
 
 Ook OpenOffice.org/LibreOffice gebruiken het \TeX{} afbreekalgoritme via
 de \texttt{hyphen} component\footnote{\url{https://github.com/hunspell/hyphen}} van het programma \texttt{hunspell}\footnote{\url{https://hunspell.github.io}}. Hierin
 is ook het afbreekalgoritme aangepast om bovengenoemde speciale
 afbrekingen te kunnen doen\cite{nemeth2006hyphenation}. Het gebruikt wel
-een andere syntax voor deze patronen dan Lua\TeX{}, maar het idee is
+een andere syntax voor deze patronen dan \LuaTeX{}, maar het idee is
 hetzelfde.
 Echter in de Nederlandse patronen wordt dit nog niet gebruikt voorzover
 ik weet. Wel in de Hongaarse. Hunspell is van oorsprong Hongaars
@@ -553,26 +559,30 @@ algoritme in eerste instantie voor het Hongaars ontworpen, omdat het
 gewone algoritme daar niet zulke goede resultaten gaf. Maar het is
 natuurlijk ook bruikbaar voor andere talen.
 
+Hunspell wordt in diverse applicaties gebruikt, vooral in Open Source projecten, maar bijvoorbeeld ook in InDesign.
+
 
 \section{\texttt{Patgen}: patroongeneratie}
 \label{sec:patgen}
 
-Het tweede deel van Liangs proefschrift\cite[hoofdstuk
-4]{liang1983thesis} beschrijft hoe je patronen kunt genereren uit een
-lijst met afgebroken woorden (d.w.z., woorden met afbreekstreepje op de
-juiste plaats). Dit is ook de manier waarop \TeX's standaard
-afbreekpatronen voor het Engels gemaakt zijn.
+Naast het handmatig vervaardigen van de patronen (wat een monnikenwerk
+is) kunnen ze ook semi-automatisch gemaakt worden met het
+programma \texttt{patgen}. Dit is geschreven door Frank Liang en wordt
+beschreven in het tweede deel van Liangs proefschrift\cite[hoofdstuk
+4]{liang1983thesis}. Je genereert de patronen dan vanuit een lijst met
+afgebroken woorden (d.w.z., woorden met afbreekstreepje op de juiste
+plaats). Dit is ook de manier waarop \TeX's standaard afbreekpatronen
+voor het Engels gemaakt zijn.
 
-Het oorspronkelijke programma \texttt{patgen} dat Frank Liang schreef
-was bedoeld voor \TeX82, wat nog met 7-bit tekens werkte. Het kent
-alleen de letters a t/m z (hoofdletters worden naar kleine letters
-omgezet).
+Het oorspronkelijke programma \texttt{patgen} was bedoeld voor \TeX82,
+dat nog met 7-bit tekens werkte. Het kende alleen de letters a t/m z
+(hoofdletters worden naar kleine letters omgezet).
 
 Vanwege de internationale vraag naar faciliteiten voor andere talen,
 bracht Knuth in \TeX{} versie 3.0 de mogelijkheid om fonts met
 internationale alfabetten te ondersteunen, en ook om meerdere talen
 tegelijk aan boord te hebben en zelfs binnen een document te kunnen
-wisselen. Daarom werkt deze versie intern met 8-bit tekens. 
+wisselen. Daarom werkt deze versie intern met 8-bit tekens.
 Deze versie kwam in januari 1990 beschikbaar. Maar \texttt{patgen} kon
 hier nog niet mee werken, In November 1991 heeft Peter Breitenlohner
 \texttt{patgen} aangepast zodat het ook met 8-bit tekens kan werken, en
@@ -643,7 +653,8 @@ o.a. de effecten van verschillende keuzes van de parameters op de
 gegenereerde patronen weer bij het genereren van Tsjecho-Slowaakse
 patronen. Dit kan ook nuttig zijn bij het kiezen van de parameters.
 
-De parameters die gebruikt zijn voor het genereren van de Tutelaers patronen zijn te vinden in \cite[Tabel 1]{tutelaers1993patronen}.
+De parameters die gebruikt zijn voor het genereren van de Tutelaers
+patronen zijn te vinden in \cite[Tabel 1]{tutelaers1993patronen}.
 
 Behalve de bovengenoemde parameters moeten ook nog de minimale en
 maximale patroonlengte opgegeven worden. En verder welke niveaus
@@ -851,8 +862,8 @@ een run op niveau 3 de gemiste afbreekpunten er nog bij te krijgen.
 
 \section{========================}
 
-Victor zal op TEX-nl de tip geven om in het Celexbestand alle patronen 
-met een 5 erin te slopen zodat het bestand een redelijker afmeting krijgt.
+(Aantekeningen. Het gedeelte hieronder moet nog geschreven worden)
+
 
 Originele files:
 
