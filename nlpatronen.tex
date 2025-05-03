@@ -990,52 +990,208 @@ ongewenste afbreekpunten.
 Dit is het hierbovengenoemde bestand \texttt{nehyph1.tex}. Tegenwoordig
 zijn dergelijke geheugenbeperkingen niet meer relevant.
 
-\section{========================}
+\section{De patronen van Piet Tutelaers}
+\label{sec:tutelaers}
 
-(Aantekeningen. Het gedeelte hieronder moet nog geschreven worden)
+Rond 1993 heeft Piet Tutelaers nieuwe patronen voor het Nederlands
+gemaakt\cite{tutelaers1993patronen}. Hij geeft 3 redenen waarom de CELEX
+patronen niet voldeden:
 
+\begin{enumerate}
+\item Ze werken niet goed voor woorden met diacritische tekens (8-bits
+  karakters).
+\item Ze breken niet af in de eerste en laatste twee letters van een
+  woord.
+\item Ze voldoen niet aan de nieuwere afbreekregels uit de ‘Herziene
+  Woordenlijst Nederlandse taal’ (Groene Boekje\footnote{Groene
+    Boekje~=~de officiële woordenlijst met de belangrijkste Nederlandse
+    woorden.} 1990).
+\end{enumerate}
 
-Originele files:
+De situatie was ook anders vergeleken met de tijd dat de CELEX patronen
+gemaakt waren:
+\begin{itemize}
+\item Donald Knuth had intussen \TeX{} 3.0 gelanceerd, waar het mogelijk
+  was om 8-bit karakters te gebruiken.
+\item Peter Breitenlohner had een nieuwe versie van \texttt{patgen}
+  gemaakt die met 8-bit karakters kon werken.
+\item Er waren 8-bit versies van de \TeX{} fonts beschikbaar,
+  toendertijd de DC fonts, de voorlopers van de EC fonts. Voor het
+  gebruiken van 8-bits patronen moet er ook een 8-bits font beschikbaar
+  zijn. Het afbreekalgoritme werkt met de codering van de letters in het
+  geselecteerde font. Bij het gebruik van een 7-bit fonts (bijvoorbeeld de
+  originele Computer Modern fonts) worden letters met diacritische tekens
+  omgezet in de gewone letter met een accent-teken toegevoegd, en dit past
+  niet in het afbreekalgoritme. Dus om woorden met diacritische tekens
+  correct af te breken moet het juiste 8-bits font actief zijn (d.w.z. een
+  font met dezelfde codering voor deze letters als de patronen). Bij het
+  maken van de CELEX patronen waren dan ook alle woorden met diacritische
+  tekens weggelaten.
+\end{itemize}
 
+Piet Tutelaers is uitgegaan van een electronische versie van het Groene
+Boekje 1954 (GB54), en heeft deze met behulp van de CELEX patronen
+afgebroken. Het resultaat heeft hij handmatig vergeleken, gecorrigeerd
+en aangevuld door middel van het Groene Boekje 1990 (GB90). De
+resulterende woordenlijst met afbrekingen is gebruikt als invoer van
+\texttt{patgen}. Ik heb geen discussie kunnen vinden of deze procedure
+auteursrechtelijk (i.v.m. het gebruik van een elektronische kopie van
+GB54) acceptabel is. Piet Tutelaers denkt van wel.\footnote{Persoonlijke
+  communicatie}
 
+\begin{table}[htpb]
+  \centering
+  \begin{tabular}{c l r @{~}r @{~}r}
+    level & lengte & \multicolumn{3}{c}{parameters} \\
+    1     & 1--4  & 1 & 2 & 20     \\
+    2     & 1--4  & 2 & 1 & 4      \\
+    3     & 1--5  & 1 & 1 & 1      \\
+    4     & 1--6  & 3 & 2 & 1      \\
+    5     & 1--8  & 1 & 1000 & 1   \\
+  \end{tabular}
+  \caption{Parameters voor \texttt{patgen} voor de Tutelaers
+    patronen}
+  \label{tab:tut.par}
+\end{table}
 
-% Github: \url{https://github.com/hyphenation/tex-hyphen}
-% https://github.com/hyphenation/tex-hyphen/blob/master/hyph-utf8/tex/generic/hyph-utf8/patterns/tex/hyph-nl.tex
+\begin{table}[htpb]
+  \centering\small
+  \begin{tabular}{c l r r r}
+    level & patronen & goed(\%) & fout(\%) & miss(\%) \\
+    1     & 832      & 97.48    & 11.13    & 2.52 \\
+    2     & 1196     & 92.29    & 0.55     & 7.71 \\
+    3     & 3672     & 99.86    & 3.87     & 0.14 \\
+    4     & 2396     & 87.87    & 0.01     & 2.13 \\
+    5     & 2167     & 100.00   & 0.01     & 0.00 \\
+  \end{tabular}
+  \caption{Resultaten van \texttt{patgen} voor de Tutelaers
+    patronen}
+  \label{tab:tut.res}
+\end{table}
 
-% CTAN: \url{https://ctan.org/tex-archive/language/hyph-utf8}
-% https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/tex/hyph-nl.tex
+In tabel~\ref{tab:tut.par} vinden we de parameters voor \texttt{patgen}
+die Tutelaers gebruikt heeft en in tabel~\ref{tab:tut.res} de resultaten
+in procenten (bron: \cite{tutelaers1993patronen}). Hieruit blijkt dat
+deze patronen heel goed werken.
 
-% /usr/local/texlive/2025/texmf-dist/tex/generic/hyph-utf8/patterns/tex/hyph-nl.tex
+In 1995/1996 is een nieuwe spelling van kracht geworden. De patronen
+zijn toen opnieuw gegenereerd, maar de details hiervan zijn niet
+gepubliceerd. Piet Tutelaers wist ook niet meer hoe het precies gegaan
+is.
 
-%hyph-nl.tex Version 1.1 November 1996
-%     - Copyright changed March 2000
-% PURPOSE: 8-bit hyphenation patterns for TeX based upon the new Dutch
-%          spelling, officially since 1 August 1996. These patterns follow
-%          the new hyphenation rules in the ‘Woordenlijst Nederlandse
-%          Taal, SDU Uitgevers, Den Haag 1995’ (the so called ‘Groene
-%          Boekje’) described in section 5.2 (Het afbreekteken).
-%
-%          The main differences with our earlier patterns based upon the
-%          CELEX dictionary are:
-%           (1) provide 8-bit patterns based upon the T1 character encoding
-%               (the encoding for DC/EC compatible TeX fonts)
-%           (2) don’t hyphenate if this results in a syllable of one letter
-%               before or after the hyphen (hence hyphens in a-drenaline,
-%               studi-o, mensa-pen and vide-oachtig are invalid)
-%           (3) handle words derived from other languages (‘bastaard
-%               woorden’) according to the new rules
-%
-%          Like the CELEX patterns these patterns don’t hyphenate:
-%           (4) in a changing syllable (menuutje can not be hyphenated as
-%               menu-tje)
-%           (5) in words that have different hyphenations according to
-%               there meaning (buur-tje/buurt-je)
+Wel vond ik enige discussie over de legaliteit op de TEX-NL mailing
+list, hieronder gekopieerd\footnote{enigszins geredigeerd}. Hieruit heb
+ik geconcludeerd dat de huidige patronen op het Electronische Groene
+Boekje EGB96\footnote{Het Groene Boekje van deze spelling is in 1995
+  gepubliceerd; de electronische versie in 1996.} gebaseerd zijn. Die
+woordenlijst kan niet verspreid worden, zoals in het citaat van Piet
+Tutelaers hieronder staat. Dit lijkt mij juist. Maar ook hier denkt Piet
+dat het toegestaan is om deze legaal aangeschafte woordenlijst te
+gebruiken om patronen te genereren, en deze te verspreiden. In de
+afgelopen 29 jaar heeft nog niemand daartegen geprotesteerd of
+geprocedeerd.
 
-Gerard Kuiken?
+\begin{QT}
+\setlength\parindent{0pt}%
+  \texttt{%
+    From: Frans Goddijn <***>\\
+    Sender: TEX-NL <TEX-NL@nic.SURFnet.nl>\\
+    To: Multiple recipients of list TEX-NL\\
+    Subject:      Groeneboekje '54\\
+    Date:         Fri, 5 Jul 1996 09:44:00 +0100\\
+  }
 
+said Piet Tutelaers  to All:
 
-86 afbreeklijsten
-77 talen (Latijn: klassiek, modern/middeleeuws en liturgisch)
+\begin{quote}
+  Via de DOS versie van het elektronische Groene boekje is een
+  collega erin geslaagd de woorden uit het EGB96 (via WP macros) met
+  hun afbreekplaatsen te ontfutselen.
+\end{quote}
+Zoals je dit schrijft (``ontfutselen''), wekt het de suggestie dat het
+tegen de regels in is gedaan. Ik bedoel: wie iets slims doet, hoeft niet
+per se iets ondeugends te hebben gedaan.
+
+Je collega heeft de afbreekpatronen die VOOR IEDEREEN die WP gebruikt en
+die die floppen heeft gekocht zijn te gebruiken op legale manier
+verkregen. Hij heeft immers, mag ik aannemen, WP gekocht en de SDU floppen
+gekocht. Daarmee heeft hij de gereedschappen en de grondstoffen ingekocht.
+De patronen die hij eruit heeft gehaald zijn dan weer zijn eigen werk. Hij
+heeft die patronen weliswaar niet zelf verzonnen, maar dat heeft SDU ook
+niet: dat werk is gedaan door de instantie die de nieuwe regels heeft
+bedacht, de overheid dus. Die patronen zijn op zichzelf niemands eigendom.
+
+Net zoals de wetgeving volgens welke je als fietser voor een rood
+stoplicht, door mag rijden als je rechtsaf slaat. Ik kan dat opschrijven
+en verspreiden, ik kan me eraan houden zonder dat ik het auteursrecht van
+de uitgever van het wetboek of van een slimme wetboek-CDrom schaad. Ook al
+heb ik de regel overgenomen van een slim en interactief CD-wetboekje.
+
+\begin{quote}
+  (Tutelaers)\\
+  Ik ben bezig om hieruit nieuwe afbreekpatronen te destilleren. Omdat
+  het EGB96 auteursrechtelijk beschermd is, kan ik het `gekraakte'
+  woor-den-be-stand helaas niet verspreiden.
+\end{quote}
+
+Er is volgens mij NIETS "gekraakt". Waarom wordt intelligentie
+gecriminaliseerd? (lees een smiley hier, het is niet de bedoeling iemand
+boos te maken). Hier geldt hetzelfde als hierboven. De afbreekpatronen
+zijn er. De SDU heeft een utility in de verkoop voor WP users die zelf
+niet in staat zijn die patronen in te bouwen of die van gemak houden. De
+TeX wereld heeft mensen die slim zijn en die niet uitsluitend op gemak
+zijn gesteld. Of nu iemand die afbreekpatronen van scratch gaat uittikken
+en inwerken vanuit een gedrukte tekst met regels, of ze aan de hand van
+het papieren Groene Boekje gaat afleiden, of ze aan de hand van een
+eerlijk gekocht WP bestand gaat afleiden, dat maakt niet uit.
+
+Lees dit dus als een hartstochtelijke oproep om WEL en volkomen zonder
+schuldgevoel die patronen beschikbaar te stellen...
+
+Met hartelijke groet!
+
+Frans Goddijn
+\end{QT}
+Frans heeft ook nog een artikel geschreven over de WORDS-L groep (niet
+van het NTG) waar dit ook zijdelings ter sprake
+komt\cite{goddijn1996spelling}.
+
+In 2005 is er nog een spellingsaanpassing geweest. Alhoewel dit slechts
+kleine veranderingen waren, heeft dit veel stof doen opwaaien, zie
+bijvoorbeeld \cite{sneep2005catastrofe}. Het daarin genoemde woord
+\woord{ca-tas-tro-fe} is vreemd afgebroken. Als je de afbreekregels van 2005
+toepast, dan kom je op \woord{ca-ta-stro-fe}. De regel is
+\begin{quote}
+  Op de grens van lettergrepen wordt zo afgebroken dat zoveel mogelijk
+  medeklinkerletters naar de volgende regel gaan, maar het
+  rechterelement moet beginnen met een lettercombinatie die aan het
+  begin van een woord kan voorkomen.
+\end{quote}
+Aangezien \woord{str} aan het begin van een woord kan voorkomen zou de
+afbreking \woord{-stro} correct moeten zijn.
+Dat is ook wat onze afbreekpatronen geven (behalve Vanroose, die het
+middelste afbreekpunt mist). Jager and Neyndorff
+beargumenteren dat \woord{ca-tas-tro-fe} de afbreking volgens de oude
+spellingsregeling is\cite{jagerneyndorff2005}, en dat het misschien wel
+een vergissing is. Volgens die spelling moest er bij 3 medeklinkers
+tussen de eerste en de tweede afgebroken worden, tenzij er sprake is van
+een samenstelling of afleiding. En er was ook nog een regel dat er tussen
+\woord{s} en \woord{t} afgebroken wordt.
+
+Van Dale heeft ook de nieuwe afbreking, maar mijn Prisma
+Spellinggids\cite{prisma2005spelling}, die op de spelling van 2005
+gebaseerd is en door de Nederlandse Taalunie gecertificeerd, heeft
+\woord{ca-ta-stro-fe}. Indien gewenst kan natuurlijk
+\woord{ca-tas-tro-fe} aan de uitzonderingslijst worden toegevoegd.
+
+En bekend verschil van de spelling van 2005 met de vorige is het woord
+\woord{paardenbloem}, voorheen \woord{paardebloem}. Beide worden door de
+diverse patronen correct afgebroken.
+
+Het lijkt er dus op dat deze patronen nog heel goed dienst kunnen doen.
+Maar het zou ook wel goed zijn om te controleren of ze op een
+geactualiseerde woordenlijst het nog steeds zo goed doen.
+
 
 Sebastian Fuchs meldt de vergadering dat de nieuwe woordenlijst door de TaalUnie is gecertificeerd. Dit betekent dat wij nu over een woordenlijst volgens de laatste spelling beschikken. Dit is dus een „groene” lijst. – Met deze lijst kunnen nu de afbreekpatronen aangemaakt worden.
 39ste NTG bijeenkomst
