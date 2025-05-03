@@ -1192,6 +1192,94 @@ Het lijkt er dus op dat deze patronen nog heel goed dienst kunnen doen.
 Maar het zou ook wel goed zijn om te controleren of ze op een
 geactualiseerde woordenlijst het nog steeds zo goed doen.
 
+\section{Codering}
+\label{sec:codering}
+
+De Tutelaers patronen bevatten letters met diacritische tekens. We
+hebben hiervoor al gemeld dat het nodig is om een font te gebruiken dat
+deze letters ondersteunt als je woorden met diacritische tekens wilt
+kunnen afbreken. Bijvoorbeeld de EC fonts, die de T1 fontcodering (ook
+wel EC genoemd) hebben. Dit betekent echter dat de afbreekpatronen ook
+deze codering moeten gebruiken, anders werkt het niet. Bij het maken van
+de patronen met behulp van \texttt{patgen} zou dan de gebruikte
+woordenlijst ook in deze codering moeten zijn. Waarschijnlijk bestaan er
+geen teksteditors die de T1 codering ondersteunen, maar wat betreft de
+Nederlandse letters met diacritische tekens (of algemener letters die
+niet ASCII zijn, nl. \woord{Åàáâäåçèéêëíîïñóôöúûü}) valt de T1 codering
+samen met de meest gebruikte coderingen voor het Nederlands: ISO-8859-1
+(ook latin-1 genoemd) en ISO-8859-15 (latin-9). De meeste teksteditors
+ondersteunen dit wel. Ook Unicode gebruikt voor deze letters dezelfde
+nummering als T1, maar als je de Unicode zoals meestal gebruikelijk is,
+als UTF-8 codering in een tekstbestand zet, dan zijn de bytewaarden
+anders (nl. 2 bytes per karakter).
+
+Dit is niet voor alle talen zo. Bijvoorbeeld de Duitse ß heeft in
+ISO-8859-1, ISO-8859-15 en Unicode een andere codering dan in T1.
+
+Wanneer we de patronen in een \TeX-formaat opnemen, dan moet hiervoor
+\texttt{initex} gebruikt worden. Dit is een versie van plain \TeX{} wat
+in tegenstelling tot \LaTeX{} geen \texttt{inputenc} package heeft.
+Daarom moeten de patronen met de juiste codering aangeboden worden. Voor
+sommige andere talen zoals Grieks, of de talen met een Cyrillisch
+schrift is dit weer een andere codering. Het betekent ook dat de
+afbreking van Nederlandse woorden met niet-ASCII letters niet goed werkt
+als een font met een andere codering gebruikt wordt, zoals T4 (diverse
+Afrikaanse talen; sommige letters ontbreken) of T5 (Vietnamees; sommige
+letters staan op een andere plaats)\footnote{Zie \texttt{texdoc
+    fontenc}}.
+
+In de tijd dat de Nederlandse patronen gemaakt werden, waren er alleen
+\TeX-implementaties met 8-bits interne codering en fonts. Later kwamen
+\LuaTeX{} en \XETEX{} die intern Unicode, en als invoer standaard UTF-8
+gebruiken. Hiervoor moesten de patronen naar UTF-8 omgezet worden. Voor
+het Nederlands is dit een triviale operatie, zoals we gezien hebben.
+Voor andere talen is het iets meer werk, maar toch altijd een simpele
+operatie.
+
+Tegenwoordig zijn alle afbreekpatronen in UTF-8 opgeslagen en wordt er
+bij het verwerken ervan door \texttt{initex} een conversieslag gemaakt
+naar de gewenste codering als het op een 8-bits \TeX{} plaatsvindt. Deze
+conversie wordt tijdens het inlezen gedaan door een \TeX{} script, dat
+door een Ruby script gegenereerd is. Dit process wordt beschreven in
+\cite{miklavec2008cork}.
+
+Alle bekende patronen (zowel traditionele als in UTF-8) zijn verzameld
+in een Github repository%
+\footnote{\url{https://github.com/hyphenation/tex-hyphen}}.
+Daarin bevinden zich ook bijbehorende tools en de documentatie.
+
+De relevante onderdelen worden gekopieerd naar CTAN (package hyph-utf8)
+wanneer ze stabiel zijn, en vandaar worden ze in \TeX-formats verwerkt.
+Het github repository is in feite het repository van het hyph-utf8
+package. Dit package wordt ook gebruikt in diverse niet-\TeX{} software
+projecten, en dit leidt soms tot problemen met de licenties waaronder de
+patronen gepubliceerd worden. Dit wordt beschreven in
+\cite{miklavec2016hyphenation}.
+
+Er is ook nog een aparte website die bij dit package hoort:
+\url{https://www.hyphenation.org}. Er zijn wel diverse links op deze
+site die niet meer up-to-date zijn.
+
+% Er zijn 86 afbreeklijsten voor 77 talen. Soms is er meer dan één
+% afbreking voor dezelfde taal, bijvoorbeeld Latijn: klassiek,
+% modern/middeleeuws en liturgisch.
+
+De Nederlandse (Tutelaers) patronen in UTF-8 zijn binnen dit CTAN
+package te vinden in
+\url{https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/tex/hyph-nl.tex};
+dit is een \TeX-bestand, inclusief de commando's \cmd{patterns} en
+\cmd{hyphenation}. Er zijn ook pure textbestanden die alleen de
+patronen, resp. de uitzonderingslijst bevatten:
+\url{https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/txt/hyph-nl.pat.txt}
+en
+\url{https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/txt/hyph-nl.hyp.txt}.
+En in een texlive installatie staan ze op
+\nolinkurl{tex/generic/hyph-utf8/patterns/tex/hyph-nl.tex} en de
+tekstuele bestanden in \nolinkurl{tex/generic/hyph-utf8/patterns/txt/}.
+
+Tenslotte zijn de Tutelaers patronen in latin-1 codering ook nog te vinden op
+\url{https://github.com/hyphenation/tex-hyphen/tree/master/old/hyphen/nehyph96.tex}.
+
 
 Sebastian Fuchs meldt de vergadering dat de nieuwe woordenlijst door de TaalUnie is gecertificeerd. Dit betekent dat wij nu over een woordenlijst volgens de laatste spelling beschikken. Dit is dus een „groene” lijst. – Met deze lijst kunnen nu de afbreekpatronen aangemaakt worden.
 39ste NTG bijeenkomst
