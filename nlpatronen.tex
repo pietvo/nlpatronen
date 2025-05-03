@@ -191,7 +191,7 @@ Het bestand \texttt{HYPHEN\_NEDERLANDS.TeX} was bijgesloten.
 Ik weet niet of dit de patronen uit België zijn waar Piet Tutelaers naar
 verwijst, maar het lijkt mij wel waarschijnlijk.
 
-Uit de verwoording leid ik af, dat dit handgemaakte patronen zijn,
+Uit de verwoording leid ik af dat dit handgemaakte patronen zijn,
 gebaseerd op de Nederlandse spellingsregels van die tijd.
 
 Deze patronen zijn in oktober 1989 ook te vinden op de NTG file
@@ -211,7 +211,7 @@ server\cite{ntg1989server}.
 \end{verbatim}
 \end{QT}
 
-Op 10 december 1989 meldt Don Hosek op \TeX{}Hax dat op een ftp server
+Op 10 december 1989 meldt Don Hosek op \TeX{}Hax dat op een ftp-server
 in Claremont de volgende afbreekpatronen staan:\\[1ex]
 
 \noindent
@@ -236,7 +236,7 @@ patronen, om redenen die verderop duidelijk gemaakt worden.
 Henk Penning is helaas in 2019 veel te jong overleden. Ik
 moet het daarom met mijn herinnering doen.
 
-Ook op de ftp server van Informatica op de Universiteit Utrecht
+Ook op de ftp-server van Informatica op de Universiteit Utrecht
 (\texttt{archive.cs.ruu.nl}) waren ze in 1990 te vinden in de map
 \texttt{TEX}\cite{oostrum1990ruu}:
 
@@ -339,20 +339,20 @@ erbij.
     \TeX{} (Engels) & 4447 & 27 \\
     \bottomrule
   \end{tabular}
-  \caption{Overzicht van afbreekpatronen}
+  \caption{Overzicht van afbreekpatronen.}
   \label{tab:patronen}
 \end{table}
 In de rest van het artikel zal ik eerst uitleggen hoe de afbreekpatronen
 eruit zien, hoe \TeX's afbreekalgoritme werkt, en hoe de patronen
 gebruikt worden in dat algoritme. Dan hoe ze gemaakt kunnen worden.
 Daarna zal ik beschrijven hoe de afbreekpatronen van Henk Penning en mij
-de `CELEX' patronen) tot stand gekomen zijn, wat de beperkingen ervan
+(de `CELEX' patronen) tot stand gekomen zijn, wat de beperkingen ervan
 waren, en hoe de verdere ontwikkeling tot de tegenwoordig gebruikte
 patronen is verlopen. De huidige patronen zoals die in de
 \TeX-distributies voorkomen, zijn door Piet Tutelaers gemaakt, en die
 zal ik dan ook als de Tutelaers patronen aanduiden.
-
-Om tenslotte te eindigen met enkele overpeinzingen (?????).
+Daarna zal ik nog wat vertellen over de coderingen van de patronen.
+Om tenslotte te eindigen met enkele overpeinzingen over de toekomst van dit alles.
 
 \section{\TeX's afbreekalgoritme}
 \label{sec:algoritme}
@@ -492,14 +492,14 @@ Let op: deze patronen zijn gegenereerd (zie verderop); er is dus niet
 over nagedacht, in tegenstelling tot de patronen van Peter Vanroose en Gerard Kuiken.
 
 Dan nu de vraag waarom \woord{staatsingenieur} niet goed wordt
-afgebroken maar \woord{staatsinrichting} wel. Ik zal niet alle patronen
+afgebroken, maar \woord{staatsinrichting} wel. Ik zal niet alle patronen
 laten zien die toegepast worden (15 voor \woord{staatsingenieur} en 16
 voor \woord{staatsinrichting}), maar alleen degene die relevant zijn voor
 dit probleem.
 
 Er is een patroon \woord{1si} dat in beide gevallen van toepassing is
-tussen de \woord{t} en de \woord{s}. Vandaar dat bij
-\woord{staatsingenieur} daar een afbreekpunt komt. Maar bij
+tussen de \woord{t} en de \woord{s}. Daarom komt daar bij
+\woord{staatsingenieur} een afbreekpunt. Maar bij
 \woord{staatsinrichting} is ook het patroon \woord{4sinr} van
 toepassing, dat zegt dat voor \woord{sinr} niet afgebroken moet worden.
 De 4 annuleert de 1. Bij \woord{staatsingenieur} of
@@ -560,7 +560,7 @@ voorbeeld oplossen door `\verb|be"eindigen|' te schrijven.
 Met de huidige afbreekalgoritme en -patronen wordt \woord{omaatje}
 helemaal niet afgebroken, \woord{menuutje} als \woord{me-nuutje},
 \woord{cafeetje} als \woord{ca-feetje}, en \woord{beëindigen} als
-\woord{be-ëin-di-gen}, waarbij dus ten onrechte een trema op de
+\woord{be-ëin-di-gen}, waarbij dus foutief een trema op de
 \woord{e} kan blijven staan na de afbreking. Dit laatste komt door de
 aanwezigheid van het patroon \woord{3ë}. Als we dit handmatig
 verwijderen wordt de afbreking \woord{beëin-di-gen}, wat in ieder geval
@@ -576,11 +576,11 @@ Jammer genoeg hebben PDF\TeX{} en \XETEX{} dit niet.
 
 Ook OpenOffice.org/LibreOffice gebruiken het \TeX{} afbreekalgoritme via
 de \texttt{hyphen} component\footnote{\url{https://github.com/hunspell/hyphen}} van het programma \texttt{hunspell}\footnote{\url{https://hunspell.github.io}}. Hierin
-is ook het afbreekalgoritme aangepast om bovengenoemde speciale
+is ook het afbreekalgoritme aangepast om de eerder genoemde speciale
 afbrekingen te kunnen doen\cite{nemeth2006hyphenation}. Het gebruikt wel
 een andere syntax voor deze patronen dan \LuaTeX{}, maar het idee is
 hetzelfde.
-Echter in de Nederlandse patronen wordt dit nog niet gebruikt voorzover
+Maar in de Nederlandse patronen wordt dit nog niet gebruikt voor zover
 ik weet. Wel in de Hongaarse. Hunspell is van oorsprong Hongaars
 (vandaar de naam) en László Németh heeft de uitbreiding van het
 algoritme in eerste instantie voor het Hongaars ontworpen, omdat het
@@ -588,7 +588,6 @@ gewone algoritme daar niet zulke goede resultaten gaf. Maar het is
 natuurlijk ook bruikbaar voor andere talen.
 
 Hunspell wordt in diverse applicaties gebruikt, vooral in Open Source projecten, maar bijvoorbeeld ook in InDesign.
-
 
 \section{\texttt{Patgen}: patroongeneratie}
 \label{sec:patgen}
@@ -629,7 +628,7 @@ alleen hoe je het programma moet gebruiken, niet hoe het van binnen
 werkt.
 
 David Anto\v{s} schreef een herimplementatie van de \texttt{patgen} in
-C++\cite{xantos2001userguide}, die ook Unicode aankan en en zijn
+C++\cite{xantos2001userguide}, die ook Unicode aankan en zijn
 beschrijving over de werking ervan vind ik veel duidelijker. Zijn
 afstudeerverslag\cite{xantos2001thesis} legt de werking nog
 gedetailleerder en duidelijker uit. Zijn versie heeft wel wat extra
@@ -638,7 +637,7 @@ dat geen probleem. Er is ook nog een conferentie-artikel over dit
 programma\cite{xantos2001pattern}.
 
 Ik zal hier in het kort de werking schetsen. Het gaat te ver om in dit
-artikel dit gedetailleerd te doen. Daarvoor kun je bovengenoemde
+artikel dit gedetailleerd te doen. Daarvoor kun je de hiervoor genoemde
 literatuur gebruiken.
 
 Om de patronen te genereren met \texttt{patgen} heb je een woordenlijst
@@ -691,9 +690,9 @@ geeft een minimum en een maximum niveau op.
 
 De aangegeven niveaus worden dan één voor één behandeld, van laag naar hoog.
 Binnen een niveau worden dan een aantal passes over de woordenlijst gemaakt, voor de
-verschillende patroonlengtes en posities van het afbreekpunt in een patroon.
+verschillende patroonlengtes en posities van het afbreekpunt in een patroon,
 waarbij de patronen verfijnd
-worden. Tussen de niveaus door wordt opnieuw de waarden van de
+worden. Tussen de niveaus door worden opnieuw de waarden van de
 gewichtsfactoren, de drempelwaarde en de minimale en maximale
 patroonlengte gevraagd.
 
@@ -717,7 +716,7 @@ Dit levert dan (hopelijk) verbeterde patronen op. Dit proces kan een
 aantal keren herhaald worden. Bij opeenvolgende runs moeten de niveaus
 oplopend zijn.
 
-Het voordeel van het maken van veschillende runs in plaats van
+Het voordeel van het maken van verschillende runs in plaats van
 \texttt{patgen} alles in één run (met verschillende niveaus) te laten
 doen, is dat je dan tussendoor de gegenereerde woordenlijst met de
 indicatie van foute en gemiste afbreekpunten kunt inspecteren.
@@ -730,8 +729,8 @@ In deze sectie geef ik de resultaten van een testrun, met een
 speelgoedvoorbeeld. Omdat ik geen Nederlandse woordenlijst met
 afbreekpunten heb, heb ik hiervoor het kleine woordenlijstje van de
 uitzonderingen bij de Nederlandse patronen genomen. Je vindt deze achter
-het commando \cmd{hyphenation} in het Nederlandse
-afbreekbestand\footnote{\url{https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/tex/hyph-nl.tex}
+het commando \cmd{hyphenation} in het Nederlandse afbreekbestand%
+\footnote{\url{https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/tex/hyph-nl.tex}
 of in je lokale \TeX-installatie onder zoiets als
 \texttt{.../hyph-utf8/patterns/tex/hyph-nl.tex}}. Dit bevat 40
 afgebroken woorden, o.a. het hier al eerder besproken
@@ -747,11 +746,11 @@ De aanroep van \texttt{patgen} krijgt 4 bestandsnamen mee:
 \begin{enumerate}
 \item de woordenlijst met afbreektekens
 \item een patronenbestand om mee te beginnen (mag leeg zijn)
-\item Het bestand waar de gegenereerde patronen naar geschreven worden
-\item Een `\emph{translate}' bestand dat het alfabet aangeeft.
+\item het bestand waar de gegenereerde patronen naar geschreven worden
+\item een `\emph{translate}' bestand dat het alfabet aangeeft.
 \end{enumerate}
 Het laatste is nodig als je andere letters dan a t/m z gebruikt,
-bijvoorbeeld letters met diacritische tekens of Griekse letters. Ons
+bijvoorbeeld letters met diakritische tekens of Griekse letters. Ons
 bestand bevat alleen a t/m z dus laten we dit leeg. Omdat we in de run
 met niveau 1 beginnen, starten we ook met een leeg patronenbestand.
 
@@ -878,9 +877,9 @@ Aan het eind van niveau 1 zijn er 54 patronen gevonden, met 103 goede
 behandeling van niveau 2 (2 passes) levert echter niets nieuws op, dus
 die hadden we net zo goed weg kunnen laten. Dit komt in dit simpele
 voorbeeld natuurlijk omdat niveau 2 (zoals alle even niveaus) bedoeld is
-om slechte afbreekpunten te elimineren, en niveau 1 had geen slechte
+om slechte afbreekpunten te verwijderen, en niveau 1 had geen slechte
 afbreekpunten. Het ergste wat er had kunnen gebeuren was dat dit niveau ten
-onrechte een goed afbreekpunt geëlimineerd zou hebben.
+onrechte een goed afbreekpunt verwijderd zou hebben.
 
 In de gegenereerde woordenlijst kunnen we kijken wat de gemiste
 afbreekpunten zijn. En we zien dat bijvoorbeeld
@@ -906,7 +905,7 @@ beschreven wordt hoe je de patronen maakt (``how to compute tables by
 which \TeX{} will be able to reconstruct most of the hyphens
 \ldots'')\cite[p. 449]{knuthtexbook}. Ook zullen we waarschijnlijk
 ergens op een \TeX{} mailing list gelezen hebben dat je hiervoor het
-programma \texttt{patgen} moesten gebruiken. Echter de enige handleiding
+programma \texttt{patgen} moesten gebruiken. Echter, de enige handleiding
 van \texttt{patgen} was op dat moment te vinden in Liangs proefschrift.
 
 Bedenk wel, dit was in de tijd dat wetenschappelijke artikelen en
@@ -927,8 +926,8 @@ erachter gekomen was dat CELEX in Nijmegen zo'n woordenlijst
 had\cite{celex1995cdrom}, maar deze was niet gratis. Wij hebben toen
 toestemming gekregen om deze lijst te gebruiken voor het genereren van
 de patronen, maar nergens anders voor. De gegenereerde patronen hebben
-ook het copyright op CELEX staan. Vandaar dat ik deze de CELEX patronen
-heb genoemd. Ik weet niet meer of de copyright vermelding een voorwaarde
+ook het copyright op CELEX staan. Daarom heb ik deze de CELEX patronen
+genoemd. Ik weet niet meer of de copyrightvermelding een voorwaarde
 van CELEX was voor het gebruik, of dat de patronen als een bewerking van
 de woordenlijst beschouwd worden en daarom onder het oorspronkelijke
 auteursrecht vallen. Tegenwoordig zou deze kwestie waarschijnlijk onder
@@ -942,8 +941,8 @@ en Engelse) woorden, ontwikkeld door het \emph{Centre for Lexical
 Nijmegen, het Instituut voor de Nederlandse Lexicologie (tegenwoordig
 het Instituut voor de Nederlandse Taal - INT), het Max Planck Instituut
 voor Psycholinguïstiek in Nijmegen en het Instituut voor Perceptie
-Onderzoek te
-Eindhoven.\footnote{\url{https://taalmaterialen.ivdnt.org/download/celex-2-nl/}}
+Onderzoek in Eindhoven%
+\footnote{\url{https://taalmaterialen.ivdnt.org/download/celex-2-nl/}}.
 De lijst met afbrekingen is een onderdeel daarvan.
 
 Henk en ik hebben een aantal dagen samen achter een terminal gezeten om
@@ -951,7 +950,7 @@ met de parameters voor \texttt{patgen} te experimenteren, en hieruit
 zijn uiteindelijk de CELEX patronen ontstaan. In die tijd hadden we nog
 \TeX{}82, dus met 7-bit tekens, en bovendien kon \texttt{patgen} toen
 alleen met de letters a t/m z werken, dus we konden alleen patronen
-zonder diacritische tekens genereren. Deze patronen hebben een aantal
+zonder diakritische tekens genereren. Deze patronen hebben een aantal
 jaren dienst gedaan in de Nederlandse \TeX{}-installaties.
 
 De parameters voor \texttt{patgen} die we gebruikt hebben zijn helaas
@@ -987,7 +986,7 @@ Daarom is er een beperkte versie gemaakt, waarbij alle patronen die een
 \woord{5} bevatten verwijderd zijn. Dit heeft tot gevolg dat er
 afbreekpunten gemist worden, maar er ontstaan hierdoor geen extra
 ongewenste afbreekpunten.
-Dit is het hierbovengenoemde bestand \texttt{nehyph1.tex}. Tegenwoordig
+Dit is het hierboven genoemde bestand \texttt{nehyph1.tex}. Tegenwoordig
 zijn dergelijke geheugenbeperkingen niet meer relevant.
 
 \section{De patronen van Piet Tutelaers}
@@ -998,12 +997,12 @@ gemaakt\cite{tutelaers1993patronen}. Hij geeft 3 redenen waarom de CELEX
 patronen niet voldeden:
 
 \begin{enumerate}
-\item Ze werken niet goed voor woorden met diacritische tekens (8-bits
+\item Ze werken niet goed voor woorden met diakritische tekens (8-bits
   karakters).
 \item Ze breken niet af in de eerste en laatste twee letters van een
   woord.
 \item Ze voldoen niet aan de nieuwere afbreekregels uit de ‘Herziene
-  Woordenlijst Nederlandse taal’ (Groene Boekje\footnote{Groene
+  Woordenlijst Nederlandse Taal’ (Groene Boekje\footnote{Groene
     Boekje~=~de officiële woordenlijst met de belangrijkste Nederlandse
     woorden.} 1990).
 \end{enumerate}
@@ -1020,16 +1019,16 @@ gemaakt waren:
   gebruiken van 8-bits patronen moet er ook een 8-bits font beschikbaar
   zijn. Het afbreekalgoritme werkt met de codering van de letters in het
   geselecteerde font. Bij het gebruik van een 7-bit fonts (bijvoorbeeld de
-  originele Computer Modern fonts) worden letters met diacritische tekens
-  omgezet in de gewone letter met een accent-teken toegevoegd, en dit past
-  niet in het afbreekalgoritme. Dus om woorden met diacritische tekens
+  originele Computer Modern fonts) worden letters met diakritische tekens
+  omgezet in de gewone letter met een accentteken toegevoegd, en dit past
+  niet in het afbreekalgoritme. Dus om woorden met diakritische tekens
   correct af te breken moet het juiste 8-bits font actief zijn (d.w.z. een
   font met dezelfde codering voor deze letters als de patronen). Bij het
-  maken van de CELEX patronen waren dan ook alle woorden met diacritische
+  maken van de CELEX patronen waren dan ook alle woorden met diakritische
   tekens weggelaten.
 \end{itemize}
 
-Piet Tutelaers is uitgegaan van een electronische versie van het Groene
+Piet Tutelaers is uitgegaan van een elektronische versie van het Groene
 Boekje 1954 (GB54), en heeft deze met behulp van de CELEX patronen
 afgebroken. Het resultaat heeft hij handmatig vergeleken, gecorrigeerd
 en aangevuld door middel van het Groene Boekje 1990 (GB90). De
@@ -1050,7 +1049,7 @@ GB54) acceptabel is. Piet Tutelaers denkt van wel.\footnote{Persoonlijke
     5     & 1--8  & 1 & 1000 & 1   \\
   \end{tabular}
   \caption{Parameters voor \texttt{patgen} voor de Tutelaers
-    patronen}
+    patronen.}
   \label{tab:tut.par}
 \end{table}
 
@@ -1065,7 +1064,7 @@ GB54) acceptabel is. Piet Tutelaers denkt van wel.\footnote{Persoonlijke
     5     & 2167     & 100.00   & 0.01     & 0.00 \\
   \end{tabular}
   \caption{Resultaten van \texttt{patgen} voor de Tutelaers
-    patronen}
+    patronen.}
   \label{tab:tut.res}
 \end{table}
 
@@ -1081,9 +1080,9 @@ is.
 
 Wel vond ik enige discussie over de legaliteit op de TEX-NL mailing
 list, hieronder gekopieerd\footnote{enigszins geredigeerd}. Hieruit heb
-ik geconcludeerd dat de huidige patronen op het Electronische Groene
+ik geconcludeerd dat de huidige patronen op het Elektronische Groene
 Boekje EGB96\footnote{Het Groene Boekje van deze spelling is in 1995
-  gepubliceerd; de electronische versie in 1996.} gebaseerd zijn. Die
+  gepubliceerd; de elektronische versie in 1996.} gebaseerd zijn. Die
 woordenlijst kan niet verspreid worden, zoals in het citaat van Piet
 Tutelaers hieronder staat. Dit lijkt mij juist. Maar ook hier denkt Piet
 dat het toegestaan is om deze legaal aangeschafte woordenlijst te
@@ -1134,7 +1133,7 @@ heb ik de regel overgenomen van een slim en interactief CD-wetboekje.
   woor-den-be-stand helaas niet verspreiden.
 \end{quote}
 
-Er is volgens mij NIETS "gekraakt". Waarom wordt intelligentie
+Er is volgens mij NIETS ``gekraakt''. Waarom wordt intelligentie
 gecriminaliseerd? (lees een smiley hier, het is niet de bedoeling iemand
 boos te maken). Hier geldt hetzelfde als hierboven. De afbreekpatronen
 zijn er. De SDU heeft een utility in de verkoop voor WP users die zelf
@@ -1174,7 +1173,7 @@ middelste afbreekpunt mist). Jager and Neyndorff
 beargumenteren dat \woord{ca-tas-tro-fe} de afbreking volgens de oude
 spellingsregeling is\cite{jagerneyndorff2005}, en dat het misschien wel
 een vergissing is. Volgens die spelling moest er bij 3 medeklinkers
-tussen de eerste en de tweede afgebroken worden, tenzij er sprake is van
+tussen de eerste en de tweede afgebroken worden, behalve als er sprake is van
 een samenstelling of afleiding. En er was ook nog een regel dat er tussen
 \woord{s} en \woord{t} afgebroken wordt.
 
@@ -1185,7 +1184,7 @@ gebaseerd is en door de Nederlandse Taalunie gecertificeerd, heeft
 \woord{ca-tas-tro-fe} aan de uitzonderingslijst worden toegevoegd.
 
 En bekend verschil van de spelling van 2005 met de vorige is het woord
-\woord{paardenbloem}, voorheen \woord{paardebloem}. Beide worden door de
+\woord{paardenbloem}, vroeger \woord{paardebloem}. Beide worden door de
 diverse patronen correct afgebroken.
 
 Het lijkt er dus op dat deze patronen nog heel goed dienst kunnen doen.
@@ -1195,29 +1194,29 @@ geactualiseerde woordenlijst het nog steeds zo goed doen.
 \section{Codering}
 \label{sec:codering}
 
-De Tutelaers patronen bevatten letters met diacritische tekens. We
+De Tutelaers patronen bevatten letters met diakritische tekens. We
 hebben hiervoor al gemeld dat het nodig is om een font te gebruiken dat
-deze letters ondersteunt als je woorden met diacritische tekens wilt
+deze letters ondersteunt als je woorden met diakritische tekens wilt
 kunnen afbreken. Bijvoorbeeld de EC fonts, die de T1 fontcodering (ook
 wel EC genoemd) hebben. Dit betekent echter dat de afbreekpatronen ook
 deze codering moeten gebruiken, anders werkt het niet. Bij het maken van
 de patronen met behulp van \texttt{patgen} zou dan de gebruikte
 woordenlijst ook in deze codering moeten zijn. Waarschijnlijk bestaan er
 geen teksteditors die de T1 codering ondersteunen, maar wat betreft de
-Nederlandse letters met diacritische tekens (of algemener letters die
-niet ASCII zijn, nl. \woord{Åàáâäåçèéêëíîïñóôöúûü}) valt de T1 codering
+Nederlandse letters met diakritische tekens (of algemener letters die
+niet ASCII zijn, namelijk \woord{Åàáâäåçèéêëíîïñóôöúûü}) valt de T1 codering
 samen met de meest gebruikte coderingen voor het Nederlands: ISO-8859-1
 (ook latin-1 genoemd) en ISO-8859-15 (latin-9). De meeste teksteditors
 ondersteunen dit wel. Ook Unicode gebruikt voor deze letters dezelfde
 nummering als T1, maar als je de Unicode zoals meestal gebruikelijk is,
 als UTF-8 codering in een tekstbestand zet, dan zijn de bytewaarden
-anders (nl. 2 bytes per karakter).
+anders (2 bytes per karakter).
 
 Dit is niet voor alle talen zo. Bijvoorbeeld de Duitse ß heeft in
 ISO-8859-1, ISO-8859-15 en Unicode een andere codering dan in T1.
 
 Wanneer we de patronen in een \TeX-formaat opnemen, dan moet hiervoor
-\texttt{initex} gebruikt worden. Dit is een versie van plain \TeX{} wat
+\texttt{initex} gebruikt worden. Dit is een versie van plain \TeX{}, dat
 in tegenstelling tot \LaTeX{} geen \texttt{inputenc} package heeft.
 Daarom moeten de patronen met de juiste codering aangeboden worden. Voor
 sommige andere talen zoals Grieks, of de talen met een Cyrillisch
@@ -1236,11 +1235,13 @@ het Nederlands is dit een triviale operatie, zoals we gezien hebben.
 Voor andere talen is het iets meer werk, maar toch altijd een simpele
 operatie.
 
-Tegenwoordig zijn alle afbreekpatronen in UTF-8 opgeslagen en wordt er
+Tegenwoordig zijn de meeste afbreekpatronen in UTF-8 opgeslagen en wordt er
 bij het verwerken ervan door \texttt{initex} een conversieslag gemaakt
 naar de gewenste codering als het op een 8-bits \TeX{} plaatsvindt. Deze
-conversie wordt tijdens het inlezen gedaan door een \TeX{} script, dat
-door een Ruby script gegenereerd is. Dit process wordt beschreven in
+conversie wordt tijdens het inlezen gedaan door een \TeX{} script, zodat
+de patronen in de juiste codering staan op het moment dat \TeX{} ze
+verwerkt. Voor elke fontcodering is er zo'n script. Deze \TeX{} scripts zijn
+door een Ruby script gegenereerd is. Dit proces wordt beschreven in
 \cite{miklavec2008cork}.
 
 Alle bekende patronen (zowel traditionele als in UTF-8) zijn verzameld
@@ -1249,8 +1250,8 @@ in een Github repository%
 Daarin bevinden zich ook bijbehorende tools en de documentatie.
 
 De relevante onderdelen worden gekopieerd naar CTAN (package hyph-utf8)
-wanneer ze stabiel zijn, en vandaar worden ze in \TeX-formats verwerkt.
-Het github repository is in feite het repository van het hyph-utf8
+wanneer ze stabiel zijn, en van daaruit worden ze in \TeX-formats verwerkt.
+Het Github repository is in feite het repository van het hyph-utf8
 package. Dit package wordt ook gebruikt in diverse niet-\TeX{} software
 projecten, en dit leidt soms tot problemen met de licenties waaronder de
 patronen gepubliceerd worden. Dit wordt beschreven in
@@ -1268,7 +1269,7 @@ De Nederlandse (Tutelaers) patronen in UTF-8 zijn binnen dit CTAN
 package te vinden in
 \url{https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/tex/hyph-nl.tex};
 dit is een \TeX-bestand, inclusief de commando's \cmd{patterns} en
-\cmd{hyphenation}. Er zijn ook pure textbestanden die alleen de
+\cmd{hyphenation}. Er zijn ook pure tekstbestanden die alleen de
 patronen, resp. de uitzonderingslijst bevatten:
 \url{https://mirrors.ctan.org/language/hyph-utf8/tex/patterns/txt/hyph-nl.pat.txt}
 en
