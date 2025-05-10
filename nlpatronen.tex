@@ -1107,6 +1107,8 @@ gebruiken om patronen te genereren, en deze te verspreiden. In de
 afgelopen 29 jaar heeft nog niemand daartegen geprotesteerd of
 geprocedeerd.
 
+\medskip
+
 \begin{QT}
 \setlength\parindent{0pt}%
   \texttt{%
@@ -1160,12 +1162,12 @@ zijn gesteld. Of nu iemand die afbreekpatronen van scratch gaat uittikken
 en inwerken vanuit een gedrukte tekst met regels, of ze aan de hand van
 het papieren Groene Boekje gaat afleiden, of ze aan de hand van een
 eerlijk gekocht WP bestand gaat afleiden, dat maakt niet uit.
-
+\\[1ex]
 Lees dit dus als een hartstochtelijke oproep om WEL en volkomen zonder
 schuldgevoel die patronen beschikbaar te stellen...
-
+\\[1ex]
 Met hartelijke groet!
-
+\\[1ex]
 Frans Goddijn
 \end{QT}
 Frans heeft ook nog een artikel geschreven over de WORDS-L groep (niet
@@ -1261,33 +1263,55 @@ verwerkt. Voor elke fontcodering is er zo'n script. Deze \TeX-scripts zijn
 door een Ruby-script gegenereerd is. Dit proces wordt beschreven in
 \cite{miklavec2008cork}.
 
-In het bestand \texttt{language.dat} in je \TeX{}-installatie staan alle talen vermeld die in het \TeX-format ingebed zijn. Bij elke taal staat het \TeX-bestand dat hiervoor in \texttt{initex} ingelezen moet worden. Je kunt dit bestand zelf aanpassen om talen weg te laten of toe te voegen. Voor het Nederlands staat er bijvoorbeeld:
+In het bestand \texttt{language.dat} in je \TeX{}-installatie staan alle
+talen vermeld die in het \TeX-format ingebed zijn. Bij elke taal staat
+het \TeX-bestand dat hiervoor in \texttt{initex} ingelezen moet worden.
+Je kunt dit bestand zelf aanpassen om talen weg te laten of toe te
+voegen. Voor het Nederlands staat er bijvoorbeeld:
 \begin{verbatim}
 dutch loadhyph-nl.tex
 \end{verbatim}
-En \texttt{loadhyph-nl.tex} test eerst wat voor soort \TeX-engine actief is, en leest dan het juiste bestand in.
+En \texttt{loadhyph-nl.tex} test eerst wat voor soort \TeX-engine actief
+is, en leest dan het juiste bestand in.
 
-Als het \TeX-engine intern Unicode gebruikt (dus \LuaTeX{} en \XETEX) dan wordt direct \texttt{hyph-nl.tex} ingelezen; dit bestand is in Unicode zoals hierboven aangegeven.
+Als het \TeX-engine intern Unicode gebruikt (dus \LuaTeX{} en \XETEX)
+dan wordt direct \texttt{hyph-nl.tex} ingelezen; dit bestand is in
+Unicode zoals hierboven aangegeven.
 
-Als het een Japanse \TeX-engine (\texttt{p\TeX}) is, die niet met Unicode overweg kan, dan moet die het afbreekbestand direct in de T1/EC-codering inlezen (\texttt{hyph-nl.ec.tex}). Deze bestanden  worden met een Ruby script vanuit de Unicode bestanden (in ons geval dus \texttt{hyph-nl.tex}) gegenereerd. Op deze manier is er slechts één bronbestand per taal nodig, wat vanuit een software-engineering standpunt het beste is.
+Als het een Japanse \TeX-engine (\texttt{p\TeX}) is, die niet met
+Unicode overweg kan, dan moet die het afbreekbestand direct in de
+T1/EC-codering inlezen (\texttt{hyph-nl.ec.tex}). Deze bestanden worden
+met een Ruby-script vanuit de Unicode bestanden (in ons geval dus
+\texttt{hyph-nl.tex}) gegenereerd. Op deze manier is er slechts één
+bronbestand per taal nodig, wat vanuit een software-engineering
+standpunt het beste is.
 
-En dan de 8-bits \TeX{} die wel met Unicode om kan gaan, maar niet als ingebouwde codering, zoals PDF\TeX{}. Dan wordt eerst \texttt{conv-utf8-ec.tex} ingelezen, gevolgd door \texttt{hyph-nl.tex}.
-Het bestand \texttt{conv-utf8-ec.tex} definieert voor de niet-ASCII letters macro's die de juiste byte in de gewenste codering opleveren zodat \TeX{} op het moment van inlezen van  \texttt{hyph-nl.tex} geen UTF-8, maar T1 codering ziet. Voor andere fontcoderingen zijn er soortgelijke conversiebestanden \texttt{conv-utf8-*.tex}. Zoals al eerder vermeld zijn deze bestanden door een (ander) Ruby script gegenereerd.
+En dan de 8-bits \TeX{} die wel met Unicode om kan gaan, maar niet als
+ingebouwde codering, zoals PDF\TeX{}. Dan wordt eerst
+\texttt{conv-utf8-ec.tex} ingelezen, gevolgd door \texttt{hyph-nl.tex}.
+Het bestand \texttt{conv-utf8-ec.tex} definieert voor de niet-ASCII
+letters macro's die de juiste byte in de gewenste codering opleveren
+zodat \TeX{} op het moment van inlezen van \texttt{hyph-nl.tex} geen
+UTF-8, maar T1 codering ziet. Voor andere fontcoderingen zijn er
+soortgelijke conversiebestanden \texttt{conv-utf8-*.tex}. Zoals al
+eerder vermeld zijn deze bestanden door een (ander) Ruby-script
+gegenereerd.
 
-\CONTEXT{} gebruikt een afbreekroutine die in lua geschreven is, maar wel met dezelfde afbreekpatronen.
+\CONTEXT{} gebruikt een afbreekroutine die in lua geschreven is, maar
+wel met dezelfde afbreekpatronen.
 
 Alle bekende patronen (zowel traditionele als in UTF-8) zijn verzameld
 in een Github repository%
 \footnote{\url{https://github.com/hyphenation/tex-hyphen}}.
 Daarin bevinden zich ook bijbehorende tools en de documentatie.
 
-De relevante onderdelen worden gekopieerd naar CTAN (package \texttt{hyph-utf8})
-wanneer ze stabiel zijn, en van daaruit worden ze in \TeX-formats verwerkt.
-Het Github repository is in feite het repository van het \texttt{hyph-utf8}
-package. Dit package wordt ook gebruikt in diverse niet-\TeX{} software
-projecten, en dit leidt soms tot problemen met de licenties waaronder de
-patronen gepubliceerd worden. Dit wordt beschreven in
-\cite{miklavec2016hyphenation}.
+De relevante onderdelen worden gekopieerd naar CTAN (package
+\texttt{hyph-utf8}) wanneer ze stabiel zijn, en van daaruit worden ze in
+\TeX-formats verwerkt. Het Github repository is in feite het repository
+van het \texttt{hyph-utf8} package. Dit package wordt ook gebruikt in
+diverse niet-\TeX{} software projecten, en dit leidt soms tot problemen
+met de licenties waaronder de patronen gepubliceerd worden. Dit wordt
+beschreven in \cite{miklavec2016hyphenation}.
 
 Er is ook nog een aparte website die bij dit package hoort:
 \url{https://www.hyphenation.org}. Er zijn wel diverse links op deze
