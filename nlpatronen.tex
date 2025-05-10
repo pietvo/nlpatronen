@@ -15,6 +15,7 @@ realfonts,
 \usepackage{tabularx}
 \usepackage{threeparttable}
 \usepackage{xcolor}
+\usepackage{needspace}
 \usepackage[input-decimal-markers={,}, output-decimal-marker={,}]{siunitx}
 
 \usepackage{hyperref}
@@ -48,7 +49,8 @@ realfonts,
 \newcommand\woord[1]{`\texttt{#1}'}
 \newcommand\LuaTeX{Lua\TeX}
 \newenvironment{QT}
-  {\par\smallskip\noindent
+  {\needspace{1cm}%
+    \par\smallskip\noindent
     \raisebox{-0.4\height}[0pt][0pt]{\color{gray}\Huge``~}\hrulefill\par
     \smallskip\noindent\ignorespaces}
   % {\par\noindent\hrulefil\raisebox{-\baselineskip}[0pt][0pt]{\color{gray}\Huge''}\\
@@ -981,7 +983,7 @@ regelmaat. We konden deze fouten corrigeren en hebben de correcties weer
 aan CELEX teruggegeven.
 
 Bij het samenstellen van een \TeX{} formaat voor de PC (indertijd nog
-met MSDOS) bleek dat ze te groot waren voor het geheugen dat een PC had.
+met MS-DOS) bleek dat ze te groot waren voor het geheugen dat een PC had.
 
 Uit het verslag van de NTG bijeenkomst 11 mei 1989\cite[p. 6]{ntg1989mei11}:
 
@@ -1256,7 +1258,7 @@ naar de gewenste codering als het op een 8-bits \TeX{} plaatsvindt. Deze
 conversie wordt tijdens het inlezen gedaan door een \TeX-script, zodat
 de patronen in de juiste codering staan op het moment dat \TeX{} ze
 verwerkt. Voor elke fontcodering is er zo'n script. Deze \TeX-scripts zijn
-door een Ruby script gegenereerd is. Dit proces wordt beschreven in
+door een Ruby-script gegenereerd is. Dit proces wordt beschreven in
 \cite{miklavec2008cork}.
 
 In het bestand \texttt{language.dat} in je \TeX{}-installatie staan alle talen vermeld die in het \TeX-format ingebed zijn. Bij elke taal staat het \TeX-bestand dat hiervoor in \texttt{initex} ingelezen moet worden. Je kunt dit bestand zelf aanpassen om talen weg te laten of toe te voegen. Voor het Nederlands staat er bijvoorbeeld:
