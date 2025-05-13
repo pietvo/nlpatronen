@@ -616,17 +616,17 @@ plaats). Dit is ook de manier waarop \TeX's standaardafbreekpatronen
 voor het Engels gemaakt zijn.
 
 Het oorspronkelijke programma \texttt{patgen} was bedoeld voor \TeX82,
-dat nog met 7-bitkarakters werkte. Het kende alleen de letters \woord{a} t/m \woord{z}
+dat nog met 7"~bitkarakters werkte. Het kende alleen de letters \woord{a} t/m \woord{z}
 (hoofdletters worden naar kleine letters omgezet).
 
 Vanwege de internationale vraag naar faciliteiten voor andere talen,
 bracht Knuth in \TeX{} versie 3.0 de mogelijkheid om fonts met
 internationale alfabetten te ondersteunen, en ook om meerdere talen
 tegelijk aan boord te hebben en zelfs binnen een document te kunnen
-wisselen. Daarom werkt deze versie intern met 8-bitkarakters.
+wisselen. Daarom werkt deze versie intern met 8"~bitkarakters.
 Deze versie kwam in januari 1990 beschikbaar. Maar \texttt{patgen} kon
 hier nog niet mee werken, In November 1991 heeft Peter Breitenlohner
-\texttt{patgen} aangepast zodat het ook met 8-bitkarakters kan werken, en
+\texttt{patgen} aangepast zodat het ook met 8"~bitkarakters kan werken, en
 dus ook andere letters dan \woord{a} t/m \woord{z} aankan. Deze versie kan met diverse
 alfabetten werken zolang er niet meer dan 243 karakters in zitten. (256
 karakters in 8 bits, minus de cijfers en de karakters \woord{-}, \woord{*} en
@@ -966,7 +966,7 @@ De lijst met afbrekingen is een onderdeel daarvan.
 Henk en ik hebben een aantal dagen samen achter een terminal gezeten om
 met de parameters voor \texttt{patgen} te experimenteren, en hieruit
 zijn uiteindelijk de CELEX patronen ontstaan. In die tijd hadden we nog
-\TeX{}82, dus met 7-bitkarakters, en bovendien kon \texttt{patgen} toen
+\TeX{}82, dus met 7"~bitkarakters, en bovendien kon \texttt{patgen} toen
 alleen met de letters \woord{a} t/m \woord{z} werken, dus we konden alleen patronen
 zonder diakritische tekens genereren. Deze patronen hebben een aantal
 jaren dienst gedaan in de Nederlandse \TeX{}-installaties.
@@ -1015,7 +1015,7 @@ gemaakt\cite{tutelaers1993patronen}. Hij geeft 3 redenen waarom de CELEX
 patronen niet voldeden:
 
 \begin{enumerate}
-\item Ze werken niet goed voor woorden met diakritische tekens (8-bitkarakters).
+\item Ze werken niet goed voor woorden met diakritische tekens (8"~bitkarakters).
 \item Ze breken niet af in de eerste en laatste twee letters van een
   woord.
 \item Ze voldoen niet aan de nieuwere afbreekregels uit de ‘Herziene
@@ -1028,18 +1028,18 @@ De situatie was ook anders vergeleken met de tijd dat de CELEX patronen
 gemaakt waren:
 \begin{itemize}
 \item Donald Knuth had intussen \TeX{} 3.0 gelanceerd, waar het mogelijk
-  was om 8-bitkarakters te gebruiken.
+  was om 8"~bitkarakters te gebruiken.
 \item Peter Breitenlohner had een nieuwe versie van \texttt{patgen}
-  gemaakt die met 8-bitkarakters kon werken.
-\item Er waren 8-bitversies van de \TeX{} fonts beschikbaar,
+  gemaakt die met 8"~bitkarakters kon werken.
+\item Er waren 8"~bitversies van de \TeX{} fonts beschikbaar,
   toendertijd de DC fonts, de voorlopers van de EC fonts. Voor het
-  gebruiken van 8-bitpatronen moet er ook een 8-bitfont beschikbaar
+  gebruiken van 8"~bitpatronen moet er ook een 8"~bitfont beschikbaar
   zijn. Het afbreekalgoritme werkt met de codering van de letters in het
-  geselecteerde font. Bij het gebruik van een 7-bitfonts (bijvoorbeeld de
+  geselecteerde font. Bij het gebruik van een 7"~bitfonts (bijvoorbeeld de
   originele Computer Modern fonts) worden letters met diakritische tekens
   omgezet in de gewone letter met een accentteken toegevoegd, en dit past
   niet in het afbreekalgoritme. Dus om woorden met diakritische tekens
-  correct af te breken moet het juiste 8-bitfont actief zijn (d.w.z. een
+  correct af te breken moet het juiste 8"~bitfont actief zijn (d.w.z. een
   font met dezelfde codering voor deze letters als de patronen). Bij het
   maken van de CELEX patronen waren dan ook alle woorden met diakritische
   tekens weggelaten.
@@ -1248,7 +1248,7 @@ letters staan op een andere plaats)\footnote{Zie \texttt{texdoc
     fontenc}}.
 
 In de tijd dat de Nederlandse patronen gemaakt werden, waren er alleen
-\TeX-implementaties met 8-bits interne codering en fonts. Later kwamen
+\TeX-implementaties met 8"~bits interne codering en fonts. Later kwamen
 \LuaTeX{} en \XETEX{} die intern Unicode, en als invoer standaard UTF-8
 gebruiken. Hiervoor moesten de patronen naar UTF-8 omgezet worden. Voor
 het Nederlands is dit een triviale operatie, zoals we gezien hebben.
@@ -1257,7 +1257,7 @@ operatie.
 
 Tegenwoordig zijn de meeste afbreekpatronen in UTF-8 opgeslagen en wordt er
 bij het verwerken ervan door \texttt{initex} een conversieslag gemaakt
-naar de gewenste codering als het op een 8-bits \TeX{} plaatsvindt. Deze
+naar de gewenste codering als het op een 8"~bits \TeX{} plaatsvindt. Deze
 conversie wordt tijdens het inlezen gedaan door een \TeX-script, zodat
 de patronen in de juiste codering staan op het moment dat \TeX{} ze
 verwerkt. Voor elke fontcodering is er zo'n script. Deze \TeX-scripts zijn
@@ -1287,7 +1287,7 @@ met een Ruby-script vanuit de Unicode bestanden (in ons geval dus
 bronbestand per taal nodig, wat vanuit een software-engineering
 standpunt het beste is.
 
-En dan de 8-bits \TeX{} die wel met Unicode om kan gaan, maar niet als
+En dan de 8"~bits \TeX{} die wel met Unicode om kan gaan, maar niet als
 ingebouwde codering, zoals PDF\TeX{}. Dan wordt eerst
 \texttt{conv-utf8-ec.tex} ingelezen, gevolgd door \texttt{hyph-nl.tex}.
 Het bestand \texttt{conv-utf8-ec.tex} definieert voor de niet-ASCII
