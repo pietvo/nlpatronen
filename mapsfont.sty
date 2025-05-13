@@ -1,0 +1,65 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mapsfont}[2010/12/13 Maps font setup]
+\let\MAPSmath\relax
+\let\MAPSmono\relax
+\define@key{maps}{math}{\def\MAPSmath{#1}}
+\define@key{maps}{mono}{\def\MAPSmono{#1}}
+\DeclareOption*{%
+  \begingroup
+  \edef\x{\endgroup
+    \noexpand\setkeys{maps}{\CurrentOption}}%
+  \x}
+\ProcessOptions \relax
+\RequirePackage[T1]{fontenc}
+\RequirePackage{ifthen}
+
+\ifthenelse{\equal{\MAPSmath}{mathdesign}}{%
+  \def\MAPSmono{inconsolata}}{%
+  }
+
+% math
+\ifthenelse{\equal{\MAPSmath}{mathdesign}}{%
+  \RequirePackage[charter]{mathdesign}
+  % undo a definition from mathdesign:
+  \renewcommand\scdefault{sc}
+  \newcommand\mapsbullet{\ensuremath\Box}}{%
+%
+  \RequirePackage{stmaryrd}
+  \newcommand\mapsbullet{\ensuremath{\oblong}}}{%
+  \ifthenelse{\equal{\MAPSmath}{euler}}{%
+    \RequirePackage[small]{eulervm}
+}{}}
+
+% mono
+\ifthenelse{\equal{\MAPSmono}{inconsolata}}{%
+  \RequirePackage[scaled=.92]{inconsolata}}{%
+%
+  \ifthenelse{\equal{\MAPSmono}{beramono}}{%
+    \RequirePackage[scaled=.78]{beramono}}{%
+    }}
+
+% text font
+\RequirePackage{libertine}
+\renewcommand\sfdefault{lmss}
+\RequirePackage{microtype}
+\newcommand\tabfigs{%
+  % is the font fxlj?
+  \def\t@mp{fxlj}
+  \ifx \t@mp \f@family
+    \fontfamily{fxl}\selectfont
+  \fi}
+\newcommand\osfigs{%
+  % is the font fxl?
+  \def\t@mp{fxl}
+  \ifx \t@mp \f@family
+    \fontfamily{fxlj}\selectfont
+  \fi}
+% keep previous definition of textosf from maps09.cls
+% \newcommand\textosf[1]{{%
+%   \osfigs #1}}
+%\let\refsave\ref
+%\def\ref#1{{\tabfigs \refsave{#1}}}
+%\let\pagerefsave\ref
+%\def\pageref#1{{\tabfigs \pagerefsave{#1}}}
+%\def\@eqnnum{{\normalfont\tabfigs \normalcolor (\theequation)}}
+%\def\@tabarray{\tabfigs\m@th\@ifnextchar[\@array{\@array[c]}}
