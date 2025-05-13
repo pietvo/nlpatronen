@@ -550,7 +550,7 @@ als het afgebroken wordt. Voorbeelden zijn:
 waarbij \woord{/} de regelovergang aangeeft.
 \TeX's afbreekalgoritme heeft niet de mogelijkheid om dit automatisch
 te doen, en het kan dus ook niet met behulp van patronen weergegeven
-worden. Wel kun je hiervoor macro's gebruiken, bijvoorbeeld
+worden. Wel kun je hiervoor \cmd{discretionary} gebruiken, bijvoorbeeld
 \begin{verbatim}
 oma\discretionary{-}{}{a}tje
 menu\discretionary{-}{}{u}tje
@@ -558,13 +558,14 @@ caf\discretionary{é-}{}{ee}tje
 AOW\discretionary{-}{}{'}er
 be\discretionary{-}{e}{ë}indigen
 \end{verbatim}
-maar dan moet je dus voor deze woorden macro's gebruiken in plaats van
-het woord zelf.
+maar dat is lastiger dan het woord zelf te kunnen gebruiken.
 
-De eerste twee argumenten van \cmd{discretionary} worden gebruikt in
-geval van een afbreking: resp. het gedeelte vóór en na de regelovergang;
-het derde argument wordt gebruikt als er geen afbreking op dat punt
-plaatsvindt.
+Het \cmd{discretionary} commando heeft 3 parameters
+\texttt{\{pre\}\{post\}\{no\}}. De eerste twee argumenten \texttt{pre}
+en \texttt{post} worden gebruikt in geval van een afbreking: resp. het
+gedeelte vóór en na de regelovergang; \texttt{pre} zal meestal met een
+afbreekteken eindigen. Het derde argument \texttt{no} wordt gebruikt als
+er geen afbreking op dat punt plaatsvindt.
 
 Overigens, bij gebruik van het \texttt{babel} package kun je het laatste
 voorbeeld oplossen door `\verb|be"eindigen|' te schrijven, maar dat
@@ -580,11 +581,13 @@ aanwezigheid van het patroon \woord{3ë}. Als we dit handmatig
 verwijderen wordt de afbreking \texttt{beëin-di-gen}, wat in ieder geval
 beter is.
 
-\LuaTeX{} heeft een aangepast afbreekalgoritme dat dit wel
-kan\cite[Chapter 5, pp. 73--89]{luatex2025manual}, en dit kan dan ook in
-de patronen en uitzonderingslijst weergegeven worden, bijvoorbeeld
+\LuaTeX{} heeft een aangepast afbreekalgoritme waarbij dit in de
+uitzonderingslijst aangegeven worden door daarin de parameters van
+\cmd{discretionary} op te nemen (zonder dit commando zelf)\cite[Chapter
+5, pp. 73--89]{luatex2025manual}, bijvoorbeeld
 \begin{verbatim}
-\hyphenation{menu{-}{}{u}tje}
+\hyphenation{menu{-}{}{u}tje oma{-}{}{a}tje
+             caf{é-}{}{ee}tje}
 \end{verbatim}
 Jammer genoeg hebben PDF\TeX{} en \XETEX{} dit niet.
 
@@ -594,8 +597,32 @@ via de bibliotheek \texttt{libhyphen}%
 afbreekalgoritme aangepast om de eerder genoemde speciale afbrekingen te
 kunnen doen\cite{nemeth2006hyphenation}. Het gebruikt wel een andere
 syntax voor deze patronen dan \LuaTeX{}, maar het idee is hetzelfde.
-Maar in de Nederlandse patronen wordt dit nog niet gebruikt voor zover
-ik weet. Wel in de Hongaarse. Hunspell (waar \texttt{libhyphen}
+Bijvoorbeeld
+\begin{verbatim}
+a1atje./a=t,1,3
+e1etje./é=tje,1,5
+\end{verbatim}
+Als zo'n patroon een winnende match geeft en de afbreking plaatsvindt
+vanwege dit patroon, dan wordt er een substitutie toegepast. Het eerste
+getal geeft het begin aan van het stuk wat vervangen wordt, relatief
+t.o.v. het patroon (in deze voorbeelden dus de eerste letter van het
+patroon); het tweede getal geeft de lengte van het te vervangen stuk
+aan. De tekst achter de \woord{/} is de vervanging, waarbij \woord{=} het
+afbreekteken is.
+
+In het eerste voorbeeld wordt \woord{aat} dus vervangen door
+\woord{a-t}; in het tweede voorbeeld wordt \woord{eetje} vervangen door
+\woord{é-tje} in het geval dat hier afgebroken wordt.
+
+Dit zijn in feite ook \cmd{discretionary}s maar dat is een \TeX-begrip dat \texttt{libhyphen} niet kent.
+
+In \texttt{libhyphen} wordt geen aparte uitzonderingslijst gebruikt,
+maar door middel van een voorbewerking worden de uitzonderingen omgezet
+in patronen. Zo wordt in het Engels bijvoorbeeld \texttt{am-phet-a-mine} in
+het patroon \texttt{.am9p8h8e8t9a9m8i8n8e.} omgezet.
+
+In de Nederlandse patronen wordt dit nog niet gebruikt, maar wel in de
+Hongaarse. Hunspell (waar \texttt{libhyphen}
 ondergebracht is) is van oorsprong Hongaars (vandaar de naam) en László
 Németh heeft de uitbreiding van het algoritme in eerste instantie voor
 het Hongaars ontworpen, omdat het gewone algoritme daar niet zulke goede
