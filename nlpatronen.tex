@@ -583,13 +583,16 @@ beter is.
 
 \LuaTeX{} heeft een aangepast afbreekalgoritme waarbij dit in de
 uitzonderingslijst aangegeven worden door daarin de parameters van
-\cmd{discretionary} op te nemen (zonder dit commando zelf)\cite[Chapter
+\cmd{discretionary} op te nemen\cite[Chapter
 5, pp. 73--89]{luatex2025manual}, bijvoorbeeld
 \begin{verbatim}
 \hyphenation{menu{-}{}{u}tje oma{-}{}{a}tje
              caf{é-}{}{ee}tje}
 \end{verbatim}
-Jammer genoeg hebben PDF\TeX{} en \XETEX{} dit niet.
+Overigens mag het commando \cmd{discretionary} ook ingevoegd worden maar
+dit wordt door \LuaTeX{} in deze context genegeerd.
+
+Jammer genoeg hebben PDF\TeX{} en \XETEX{} deze uitbreiding niet.
 
 Ook OpenOffice.org/LibreOffice gebruiken het afbreekalgoritme van \TeX{}
 via de bibliotheek \texttt{libhyphen}%
