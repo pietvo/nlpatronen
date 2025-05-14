@@ -530,7 +530,7 @@ Gerard Kuiken doen het wel goed, maar die hebben dan ook een patroon
 \texttt{staatsinrichting} goed af, maar die van Peter Vanroose maken
 hier foutief \texttt{staat-sin-rich-ting} van.
 
-Het is enigszins triest dat het woord \texttt{afbreekalgoritme}
+Het is enigszins triest dat het woord \texttt{af\-breekal\-gor\-it\-me}
 afgebroken wordt als \texttt{af-breekal-go-rit-me}, waarbij het
 afbreekpunt tussen beide woorddelen \texttt{afbreek} en \texttt{algoritme}
 dus niet opgemerkt wordt. Het mag een schrale troost zijn dat de overige
@@ -543,12 +543,14 @@ Het moet opgemerkt worden dat er in het Nederlands (en bijv. ook in het
 Duits) gevallen van afbreking zijn, waarbij een woord veranderd wordt
 als het afgebroken wordt. Voorbeelden zijn:
 
+{\raggedright
 \texttt{omaatje} \textrightarrow\ \texttt{oma-/tje},
 \texttt{menuutje} \textrightarrow\ \texttt{menu-/tje},
 \texttt{cafeetje} \textrightarrow\ \texttt{café-/tje},
 \texttt{AOW'er} \textrightarrow\ \texttt{AOW-/er},
 \texttt{beëindigen}   \textrightarrow\ \texttt{be-/eindigen},
-waarbij \woord{/} de regelovergang aangeeft.
+waarbij \woord{/} de regelovergang aangeeft.\par
+}
 \TeX's afbreekalgoritme heeft niet de mogelijkheid om dit automatisch
 te doen, en het kan dus ook niet met behulp van patronen weergegeven
 worden. Wel kun je hiervoor \cmd{discretionary} gebruiken, bijvoorbeeld
@@ -849,7 +851,7 @@ gegenereerde patronen weer bij het genereren van Tsjecho-Slowaakse
 patronen. Dit kan ook nuttig zijn bij het kiezen van de parameters.
 
 De parameters die gebruikt zijn voor het genereren van de Tutelaers
-patronen zijn te vinden in \cite[Tabel 1]{tutelaers1993patronen}.
+patronen zijn te vinden in \cite[Tabel~1]{tutelaers1993patronen}.
 
 Behalve de bovengenoemde parameters moeten ook nog de minimale en
 maximale patroonlengte opgegeven worden. En verder welke niveaus
@@ -906,9 +908,9 @@ afgebroken woorden, o.a. het hier al eerder besproken
 
 Ik gebruik als voorbeeld de parameters zoals Petr Sojka die gebruikt
 heeft en die de meest correcte patronen voor het Tsjechisch
-opleverde\cite[Table 6]{sojka1995quovadis}\cite[Table
-2]{sojka2021czechoslovak}. Alleen geef ik niveaus 1 en 2 op, terwijl
-Sojka, één niveau per run doet.
+opleverde\cite[Table~6]{sojka1995quovadis}\cite[Table~2]{sojka2021czechoslovak}.
+Alleen geef ik niveaus 1 en 2 op, terwijl Sojka, één niveau per run
+doet.
 
 De aanroep van \texttt{patgen} krijgt 4 bestandsnamen mee:
 \begin{enumerate}
