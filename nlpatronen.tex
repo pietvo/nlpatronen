@@ -633,6 +633,125 @@ resultaten gaf. Maar het is natuurlijk ook bruikbaar voor andere talen.
 
 Hunspell en \texttt{libhyphen} worden in diverse applicaties gebruikt, vooral in opensourceprojecten, maar bijvoorbeeld ook in InDesign.
 
+\section{Babel en \LuaTeX}
+\label{babel}
+
+Het package \texttt{babel}\cite{bezosbabelguide} heeft voorzieningen om
+bijzondere afbrekingen te doen als \LuaTeX{} gebruikt wordt, buiten de
+gewone patronen om. Dit gebeurt met z.g. \emph{transforms},
+transformaties die zowel voor als na het afbreken toegepast kunnen
+worden. Voor ons doel zijn vooral de transformaties ná het afbreken
+(\emph{posthyphenation}) interessant, en ik zal me beperken tot degene
+die relevant zijn voor het Nederlands. In de \texttt{babel} documentatie
+zijn ook voorbeelden te vinden voor andere talen. Hierbij moet wel
+opgemerkt worden dat de huidige documentatie van deze functies niet heel
+erg helder zijn. Zie ook \cite{babeltransforms}.
+
+Om te beginnen is er in de Nederlandse \texttt{babel} ondersteuning een
+voorziening om een trema na een afbreekpunt weg te halen. Dit is de
+\texttt{diaeresis.hyphen} \emph{transform}. Dit is onafhankelijk van de
+meer traditionele aanpak van \texttt{babel} waarbij `\verb|"e|' zonder
+afbreken \woord{ë} geeft en met afbreken \woord{-e}. Met de
+\emph{transform} kun je gewoon het woord gebruiken zonder dergelijke
+fratsen.
+
+\begin{verbatim}
+\usepackage[dutch]{babel}
+\babelprovide[transforms=diaeresis.hyphen]{dutch}
+\end{verbatim}
+
+Met deze declaraties wordt \texttt{beëindigen} correct afgebroken als
+\texttt{be-ein-di-gen}. En analoog voor de andere klinkers.
+
+Daarna is het mogelijk om eigen \emph{posthyphenation transforms} te
+definiëren. Bijvoorbeeld voor de correcte afbreking van
+\texttt{cafeetje}:
+
+\begin{verbatim}
+\babelposthyphenation{dutch}{eetje}{
+  { no = ee , pre = é-, penalty=50 },
+  remove,
+  {string = tje}
+}
+\end{verbatim}
+
+Het eerste argument van \cmd{babelposthyphenation} is de taal waarvoor
+dit van toepassing is. Het tweede is een lua-patroon (in feite een
+reguliere expressie). Het derde argument (de vervanging) is een lijst
+die zegt wat met elk onderdeel dat een match heeft in het patroon (in
+dit geval elke letter) moet gebeuren. Letters waarvoor niets staat
+worden weggelaten. Laten we kijken wat er in dit voorbeeld gebeurt.
+
+Het patroon is hier \texttt{eetje}. Je zou misschien denken dat dit ook
+toegepast wordt op woorden als \texttt{beetje} en \texttt{feetje}. Maar
+dit wordt toegepast na het afbreken en dan staat er in deze woorden als
+een afbreekpunt (dit wordt in dit argument met een \woord{|}
+aangegeven). Aangezien deze woorden afgebroken worden als
+\texttt{beet-je} en \texttt{fee-tje} zou het patroon \texttt{eet|je} of
+\texttt{ee|tje} moeten zijn om hier ook een match te geven, iets wat we
+natuurlijk niet willen.
+
+De eerste letter wordt vervangen door \verb|{ no = ee , pre = é- }|. Dit
+is in feite een \emph{discretionary}
+\cmd{discretionary\{é-\}\{\}\{ee\}}, waarvan de elementen aangegeven
+worden met \texttt{pre}, \texttt{post} en \texttt{no}, en lege elementen
+weggelaten mogen worden.
+
+De tweede letter wordt weggelaten, omdat die al in de eerste verwerkt
+zit. Tenslotte wordt de rest van het patroon vervangen door de
+letterlijke tekst \texttt{tje}. Het is ook mogelijk om iedere letter
+individueel over te nemen door drie keer \texttt{\{\}} te specificeren,
+want \texttt{\{\}} betekent dat de letter ongewijzigd overgenomen moet
+worden.
+\begin{verbatim}
+\babelposthyphenation{dutch}{eetje}{
+  { no = ee , pre = é- },
+  remove,
+  {}, {}, {}
+}
+\end{verbatim}
+
+Met deze declaratie worden de woorden \texttt{cafeetje cafeetjes
+  buurtcafeetje} afgebroken als \texttt{ca-fé-tje ca-fé-tjes
+  buurt-ca-fé-tje}
+
+Voor zover ik weet zijn er met de huidige afbreekpatronen geen andere
+woorden die een match hebben met \texttt{eetje} (dus zonder afbreking).
+Maar het is mogelijk om deze transformatie specifiek voor
+\texttt{cafeetje} (en afleidingen ervan) te maken door dit expliciet in
+het patroon op te nemen. Daarbij moeten we er rekening mee houden dat
+het wordt afgebroken als \texttt{ca-feetje} en het afbreekpunt moeten we
+aangeven met \woord{|}.
+\begin{verbatim}
+\babelposthyphenation{dutch}{ca|feetje}{
+{}, {}, {}, {},
+{ no = ee , pre = é- },
+remove,
+{}, {}, {}
+}
+\end{verbatim}
+De eerste vier elementen (\texttt{ca|f}) worden overgenomen; de rest is
+hetzelfde.
+
+Twee andere woorden die in dit artikel genoemd zijn, zijn \texttt{omaatje} en \texttt{menuutje}.
+Ik zal \texttt{omaatje} hier behandelen; \texttt{menuutje} is dan analoog.
+Om te beginnen zouden we het iets makkelijker kunnen doen met het \cmd{hyphenation} commando, omdat dit in \LuaTeX{} ook een notatie voor \emph{discretionaries} heeft:
+\begin{verbatim}
+\hyphenation{oma{-}{}{a}tje}
+\end{verbatim}
+Echter, het nadeel t.o.v. een patroon is dat dit alleen voor het woord zelf geldt en niet voor samenstellingen en afleidingen, zoals \texttt{omaatjes}. Een patroon kan dit wel.
+In \cite{babeltransforms} wordt het voorbeeld van \texttt{omaatje} ook gegeven, maar daar is het fout. Het patroon \texttt{aatje} is te ruim. Dan vallen ook \texttt{maatje} en \texttt{tomaatje} onder het patroon en worden dan resp. \texttt{ma-tje} en \texttt{toma-tje}\footnote{Standaard staat \cmd{righthyphenmin} op 3, daarom worden \texttt{maatje} en \texttt{tomaatje} niet als \texttt{\ldots aat-je} afgebroken.}. En er zijn nog diverse andere woorden met \texttt{aatje}.
+
+Daarom nemen we \texttt{omaatje} in zijn geheel en combineren dit gelijk met \texttt{opaatje}. Hier gebruiken we de kracht van reguliere expressies.
+\begin{verbatim}
+\babelposthyphenation{dutch}{o[mp]aatje}{
+{}, {}, {},
+{ no = a , pre= - },
+{}, {}, {}
+}
+\end{verbatim}
+De notatie \texttt{[mp]} betekent dat daar een \woord{m} of een \woord{p} mag staan. Hierdoor worden zowel \texttt{omaatje} als \texttt{opaatje} en hun meervouden goed afgebroken. Woorden als \texttt{tomaatje} en \texttt{automaatje} vallen niet onder het patroon, omdat die een afbreekpunt na de \woord{o} hebben en er geen \woord{|} in het patroon staat.
+
 \section{\texttt{Patgen}: patroongeneratie}
 \label{sec:patgen}
 
