@@ -650,7 +650,7 @@ zijn ook voorbeelden te vinden voor andere talen. Hierbij moet wel
 opgemerkt worden dat de huidige documentatie van deze functies niet heel
 erg helder zijn. Zie ook \cite{babeltransforms}.
 
-Om te beginnen is er in de Nederlandse \texttt{babel} ondersteuning een
+Om te beginnen is er in de Nederlandse \texttt{babel}-ondersteuning een
 voorziening om een trema na een afbreekpunt weg te halen. Dit is de
 \texttt{diaeresis.hyphen} \emph{transform}. Dit is onafhankelijk van de
 meer traditionele aanpak van \texttt{babel} waarbij `\verb|"e|' zonder
@@ -687,18 +687,17 @@ worden weggelaten. Laten we kijken wat er in dit voorbeeld gebeurt.
 
 Het patroon is hier \texttt{eetje}. Je zou misschien denken dat dit ook
 toegepast wordt op woorden als \texttt{beetje} en \texttt{feetje}. Maar
-dit wordt toegepast na het afbreken en dan staat er in deze woorden als
+dit wordt toegepast na het afbreken en dan staat er in deze woorden al
 een afbreekpunt (dit wordt in dit argument met een \woord{|}
 aangegeven). Aangezien deze woorden afgebroken worden als
 \texttt{beet-je} en \texttt{fee-tje} zou het patroon \texttt{eet|je} of
 \texttt{ee|tje} moeten zijn om hier ook een match te geven, iets wat we
 natuurlijk niet willen.
 
-De eerste letter wordt vervangen door \verb|{ no = ee , pre = é- }|. Dit
-is in feite een \emph{discretionary}
-\cmd{discretionary\{é-\}\{\}\{ee\}}, waarvan de elementen aangegeven
-worden met \texttt{pre}, \texttt{post} en \texttt{no}, en lege elementen
-weggelaten mogen worden.
+De eerste letter wordt vervangen door \verb|{ no = ee , pre = é- }|.
+Dit is in feite een \cmd{discretionary\{é-\}\{\}\{ee\}}, waarvan de
+elementen aangegeven worden met \texttt{pre}, \texttt{post} en
+\texttt{no}, en lege elementen mogen worden weggelaten.
 
 De tweede letter wordt weggelaten, omdat die al in de eerste verwerkt
 zit. Tenslotte wordt de rest van het patroon vervangen door de
@@ -716,7 +715,7 @@ worden.
 
 Met deze declaratie worden de woorden \texttt{cafeetje cafeetjes
   buurtcafeetje} afgebroken als \texttt{ca-fé-tje ca-fé-tjes
-  buurt-ca-fé-tje}
+  buurt-ca-fé-tje}.
 
 Voor zover ik weet zijn er met de huidige afbreekpatronen geen andere
 woorden die een match hebben met \texttt{eetje} (dus zonder afbreking).
@@ -734,9 +733,9 @@ remove,
 }
 \end{verbatim}
 De eerste vier elementen (\texttt{ca|f}) worden overgenomen; de rest is
-hetzelfde.
+hetzelfde als het vorige voorbeeld.
 
-Twee andere woorden die in dit artikel genoemd zijn, zijn \texttt{omaatje} en \texttt{menuutje}.
+Twee andere woorden die in dit artikel genoemd worden, zijn \texttt{omaatje} en \texttt{menuutje}.
 Ik zal \texttt{omaatje} hier behandelen; \texttt{menuutje} is dan analoog.
 Om te beginnen zouden we het iets makkelijker kunnen doen met het \cmd{hyphenation} commando, omdat dit in \LuaTeX{} ook een notatie voor \emph{discretionaries} heeft:
 \begin{verbatim}
