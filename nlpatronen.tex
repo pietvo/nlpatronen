@@ -1500,16 +1500,135 @@ zijn te vinden in zijn repository
 afbreekpunten bij. Voor zover ik kon vinden zijn deze niet in een
 officiële \TeX{} distributie terecht gekomen.
 
+\section{OpenTaal}
+\label{sec:opentaal}
 
-Sebastian Fuchs meldt de vergadering dat de nieuwe woordenlijst door de TaalUnie is gecertificeerd. Dit betekent dat wij nu over een woordenlijst volgens de laatste spelling beschikken. Dit is dus een „groene” lijst. – Met deze lijst kunnen nu de afbreekpatronen aangemaakt worden.
-39ste NTG bijeenkomst
-https://www.ntg.nl/bijeen/39/verslag.pdf
+Het OpenTaal project\footnote{\url{https://www.opentaal.org/}} heeft als
+doel om vrij beschikbare Nederlandse woordenlijsten en verwante software
+(bijvoorbeeld spellingsinformatie voor Hunspell) te maken. Het is in
+2005 begonnen en sinds 2009 is OpenTaal een stichting. De woordenlijsten
+e.d. zijn beschikbaar onder een opensourcelicentie, die erop neer komt
+dat ze vrij te gebruiken zijn op voorwaarde dat de bron vermeld wordt. Voor de
+precieze voorwaarden zie de
+licentie\footnote{\url{https://www.opentaal.org/licentie}}.
 
+Er zijn ruim 400,000 woorden verzameld uit openbare bronnen. Er zijn ook
+sublijsten met bijvoorbeeld basiswoorden (worden zonder verbuigingen,
+vervoegingen of afleidingen). Echter, deze lijsten bevatten geen
+afbreekpunten.
 
+Het was het plan om ook afbreekinformatie te verzamelen.
+Op de 39\textsuperscript{ste} NTG bijeenkomst (8 juni 2007)\cite{ntg39verslag}:\\
+``Sebastian Fuchs meldt de vergadering dat de nieuwe woordenlijst door
+de Taalunie is gecertificeerd. Dit betekent dat wij nu over een
+woordenlijst volgens de laatste spelling beschikken. Dit is dus een
+„groene” lijst. – Met deze lijst kunnen nu de afbreekpatronen aangemaakt
+worden.''
 
+Tot nu toe is dit niet verder gekomen dan een
+projectvoorstel\footnote{\url{https://www.opentaal.org/projecten/woordafbreking}}.
+Voor projecten waarbij afbreking nodig is worden de Tutelaers patronen
+gebruikt.
 
+Er is alleen nog een artikel uit 2009 ``Op naar betere afbreekregels''%
+\footnote{\url{https://www.opentaal.org/lopende-zaken-sp-2035115383/93-op-naar-betere-afbreekregels}},
+maar daar staat alleen in wat er gedaan moet/kan worden.
 
+Vele jaren later (in 2021) schreef Sander van Geloven – onder het
+pseudoniem Pander – op TEX-NL:
+\begin{QT}
+\setlength\parindent{0pt}%
+\raggedright
+\texttt{%
+From: Pander <***>\\
+To: "TEX-NL : \ldots{}" <tex-nl@ntg.nl>\\
+Subject: Afbreekpatronen voor het Nederlands\\
+Date: Wed, 4 Aug 2021 15:53:52 +0200}\\[1ex]
 
+Hoi allemaal,
+\\[1ex]
+Voor OpenTaal heb ik samen met Simon afgelopen jaar een nieuwe
+woordenlijst en spellingcontrole gemaakt. Deze zijn te vinden in:
+\\[1ex]
+-\ woordenlijst: \url{https://github.com/OpenTaal/opentaal-wordlist}
+
+-~spellingcontrole: \url{https://github.com/OpenTaal/opentaal-hunspell}
+
+-~laatste installeerbare pakketten: \url{https://github.com/OpenTaal/opentaal-beta}
+\\[1ex]
+Nu is het tijd om ook de afbreekpatronen een update te gaan geven.
+Daarvoor heb ik eerst een van de testen die we gebruiken bijgewerkt, zie
+\url{https://github.com/OpenTaal/tex-gdictee} Dit is een pakket dat
+Nederlandse dummyteksten bevat. Hoe die worden afgebroken is te zien in
+bijvoorbeeld
+\url{https://github.com/OpenTaal/tex-gdictee/blob/master/gdictee/gdictee-test123.pdf}
+\\[1ex]
+[\emph{Enkele niet-relevante vragen weggelaten}]
+\\[1ex]
+Alvast bedankt,
+\\[1ex]
+Pander
+\end{QT}
+Maar het lijkt erop dat er verder geen activiteiten in deze richting
+zijn ondernomen.
+
+De website van OpenTaal is verder ook nauwelijks meer bijgewerkt.
+Verschillende links zijn incorrect (error 404) of leiden naar lege
+pagina's. Ook de mailing list is niet meer te vinden, althans de links
+ernaar zijn niet meer geldig.
+
+Op het Github repository van OpenTaal worden alleen af en toe wat kleine
+correcties doorgevoerd door `Pander'.
+
+Ook op de Facebookpagina van
+Opentaal\footnote{\url{https://www.facebook.com/opentaal/}} heeft er na
+2022 geen activiteit meer plaatsgevonden.
+
+\section{Hoe nu verder?}
+
+Ten eerste de vraag of de afbreekpatronen aangepast moeten worden. Ik
+heb al eerder opgemerkt dat de huidige patronen ook na de
+spellingwijziging van 2005 waarschijnlijk best goed werken. Maar er zijn
+sinds 1996 natuurlijk best wat nieuwe woorden bijgekomen. Het zou
+volgens mij goed zijn om de patronen te testen op een nieuwere
+woordenlijst, bijvoorbeeld die van OpenTaal. Dit vereist echter handwerk
+zolang er niet een nieuwe woordenlijst met afbreekpunten beschikbaar is.
+
+Ik ben zelf begonnen om hiermee alvast wat te experimenteren door het
+effect van de diverse in dit artikel genoemde patroonverzamelingen
+hierop los te laten.
+
+Indien blijkt dat de bestaande patronen op de nieuwere woordenlijsten
+toch minder effectief zijn, dan is het aan te bevelen om nieuwe
+afbreekpatronen te genereren.
+
+Dan is er nog de mogelijkheid om het afbreekalgoritme aan te passen
+zoals het in \LuaTeX{} gedaan is.
+
+Joseph Wright schreef in november 2024%
+\footnote{\url{https://www.texdev.net/2024/11/05/engine-news-from-the-latex-project}}
+(met betrekking tot \LaTeX{} tagging support):
+``For new documents, moving to LuaTeX is the recommended approach \ldots
+The time to move to LuaTeX for new LaTeX documents is here.''
+Misschien geldt dit ook met betrekking tot het afbreekmechanisme,
+waarbij voor het Nederlands dan woorden als \texttt{cafeetje} (zoals
+eerder in dit artikel genoemd) correct afgebroken worden als de patronen
+worden aangepast aan het \LuaTeX{} afbreekalgoritme. Maar veel mensen
+zullen nog PDF\TeX{} en in mindere mate \XETEX{} gebruiken, en dat geeft
+dan een discrepantie.
+
+Mijns inziens zou het aan te bevelen zijn om ook in PDF\TeX{} en
+\XETEX{} (en vergelijkbare \TeX{} implementaties) ditzelfde algoritme te
+implementeren. Wat het oorspronkelijke \TeX{} van Knuth betreft is dit
+uitgesloten. Maar bij de andere zou het mogelijk moeten zijn, maar dit
+hangt af van degenen die deze implementaties beheren. Deze wijziging
+heeft geen gevolgen zolang de oorspronkelijke patronen gebruikt worden,
+dus achterwaartse compatibiliteit is in dit opzicht gewaarborgd.
+
+\section{Dankwoorden}
+
+Ik wil hierbij Gerard Kuiken, Piet Tutelaers, Frans Goddijn en Sander
+van Geloven bedanken voor hun inbreng.
 
 % Bibliography
 
