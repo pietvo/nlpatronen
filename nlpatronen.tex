@@ -452,9 +452,31 @@ Deze datastructuur heet een
 een boom, waarbij elke node geïndexeerd wordt met een waarde (in dit
 geval een letter of \woord{.}) om de volgende node te vinden. In de
 nodes staan de cijfers van de patronen opgeslagen. Door vanaf het begin
-(de beginmarkering \woord{.}), en dan telkens vanaf de volgende letter
-door de boom te wandelen en de volgende letter als index te gebruiken,
+van het woord (de beginmarkering \woord{.}), en dan telkens vanaf de volgende letter
+door de boom te wandelen en elke volgende letter als index te gebruiken,
 controleer je efficiënt welke patronen passen.
+
+In figuur~\ref{fig:trie} staat een voorbeeld van een \emph{trie} met de eerste 3 patronen uit het voorbeeld hieronder (de patronen die passen in het woord \texttt{afbreken}). De patronen zijn \woord{.a4}, \woord{.af3} en \woord{4fb}.
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{trie}
+  \caption{Voorbeeld van een \emph{trie}}
+  \label{fig:trie}
+\end{figure}
+
+Eerst vullen we de ontbrekende cijfers aan met `0'; er moeten voor en achter en tussen de letters cijfers staan, en \woord{.} geldt ook als letter. Dan splitsen we het patroon in letters en cijfers. De letters worden als index gebruikt in de knopen van de boom. In de knoop waar de laatste letter van het patroon naar wijst wordt de lijst met cijfers gehangen, in de figuur aangegeven met een zwart bolletje. Het aantal cijfers is altijd één meer dan het aantal letters.
+
+\medskip
+
+\begin{tabular}{llll}
+  \textbf{patroon} & \textbf{aangevuld} & \textbf{letters} & \textbf{cijfers} \\
+  . a 4            & 0 . 0 a 4          &  . a             & 0 0 4            \\
+  . a f 3          & 0 . 0 a 0 f 3      &  . a f           & 0 0 0 3          \\
+  4 f b            & 4 f 0 b 0          &  f b             & 4 0 0            \\
+\end{tabular}
+
+\medskip
 
 In de \TeX-implementatie wordt de \emph{trie} dan nog gecompactificeerd in een lineaire structuur, maar het gaat te ver voor dit artikel om dit te beschrijven en het is ook irrelevant voor de rest van het verhaal.
 

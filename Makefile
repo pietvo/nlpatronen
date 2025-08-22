@@ -1,5 +1,6 @@
-SOURCE = nlpatronen.tex nlpatronen.bib myplainurl.bst maps.cls
+SOURCE = nlpatronen.tex nlpatronen.bib trie.pdf myplainurl.bst maps.cls
 ALLFILES = $(SOURCE) nlpatronen.pdf Makefile
+
 zip: nlpatronen.zip
 
 nlpatronen.zip: $(ALLFILES)
