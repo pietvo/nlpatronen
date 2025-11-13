@@ -18,7 +18,7 @@ realfonts,
 \usepackage{needspace}
 \usepackage[input-decimal-markers={,}, output-decimal-marker={,}]{siunitx}
 
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 \setupArticle{      % Use {} if argument contains comma's!
 % titel
@@ -31,10 +31,10 @@ realfonts,
         Address = Leidsche Rijn\\
                   Utrecht,
 % Issue
-         Period = voorjaar,
+         Period = najaar,
          Number = 55,
            Year = 2025,
-           Page = 1,
+           Page = 5,
 % Intro
            Keywords = {\TeX, woordafbreking, patronen, Unicode, UTF-8, \texttt{patgen},
                        PDF\TeX, \LuaTeX, \XETEX, OpenTaal, Groene Boekje},
@@ -51,7 +51,7 @@ realfonts,
 \newcommand\LuaTeX{Lua\TeX}
 \newenvironment{QT}
   {\needspace{1cm}%
-    \par\smallskip\noindent
+    \par\bigskip\noindent
     \raisebox{-0.4\height}[0pt][0pt]{\Huge``~}\hrulefill\par
     \smallskip\noindent\ignorespaces}
   % {\par\noindent\hrulefil\raisebox{-\baselineskip}[0pt][0pt]{\color{gray}\Huge''}\\
@@ -60,7 +60,7 @@ realfonts,
   {\par\noindent
     \begin{tabularx}{\linewidth}{@{}Xr@{}}&\raisebox{-0.4\height}[0pt][0pt]{\Huge''}\\
       \cline{1-1}
-    \end{tabularx}\par\medskip
+    \end{tabularx}\par\bigskip
   }
 
 \makeatletter
@@ -108,6 +108,7 @@ Als we de MAPS doorspitten, dan komen we in 1988 in MAPS nummer 2 het
 verslag van de tweede NTG-vergadering\cite{ntg1988nov24} het volgende
 tegen:
 
+\newpage
 \begin{QT}
 \textbf{\large 5.5 Nederlandse \TeX}\\
 
@@ -139,17 +140,23 @@ implementatie welke geen problemen geeft. Hij heeft contact met de
 auteur ervan voor een eventuele verspreiding ervan in Nederland.
 \end{QT}
 
+\noindent
 In dezelfde bijeenkomst:
 
-``Werkgroep 13: Nederlandse \TeX{} Een nieuw te vormen werkgroep. Grote
+\begin{QT}
+Werkgroep 13: Nederlandse \TeX{} Een nieuw te vormen werkgroep. Grote
 behoefte was er naar zaken als Nederlandse afbreekpatronen en
-Nederlandse style files.''
+Nederlandse style files.
+\end{QT}
 
+\newpage
+
+\noindent
 Maar, let op: in de vergadering van de werkgroep op 9 november 1989 wordt gesteld:\cite{werkgroep13-1990verslag}\\
-\begin{quote}
+\begin{QT}
   2.2 Afbreekpatronen\\
   Dit gaat buiten de werkgroep om.
-\end{quote}
+\end{QT}
 
 \TeX{}Hax is een mailing list van TUG, die al sinds 1986 bestaat.
 Archieven vanaf april 2000 staan op de TUG mailing list
@@ -232,7 +239,7 @@ in Claremont de volgende afbreekpatronen staan:\\[1ex]
 \noindent
 \begin{tabular}{ll}
 DEHYPH.TEX   & German Hyphenation \\
-DEHYPHA.TEX  & German Hyphenation with Umlaut \\
+DEHYPHA.TEX  & German Hyphenation with Umlaut\\
 ISHYPHA.TEX  & Icelandic Hyphenation \\
 ITHYPH.TEX   & Italian Hyphenation \\
 NEHYPH.TEX   & Dutch Hyphenation \\
@@ -461,31 +468,9 @@ Deze datastructuur heet een
 een boom, waarbij elke node geïndexeerd wordt met een waarde (in dit
 geval een letter of \woord{.}) om de volgende node te vinden. In de
 nodes staan de cijfers van de patronen opgeslagen. Door vanaf het begin
-van het woord (de beginmarkering \woord{.}), en dan telkens vanaf de volgende letter
-door de boom te wandelen en elke volgende letter als index te gebruiken,
+(de beginmarkering \woord{.}), en dan telkens vanaf de volgende letter
+door de boom te wandelen en de volgende letter als index te gebruiken,
 controleer je efficiënt welke patronen passen.
-
-In figuur~\ref{fig:trie} staat een voorbeeld van een \emph{trie} met de eerste 3 patronen uit het voorbeeld hieronder (de patronen die passen in het woord \texttt{afbreken}). De patronen zijn \woord{.a4}, \woord{.af3} en \woord{4fb}.
-
-\begin{figure}[htp]
-  \centering
-  \includegraphics[width=0.9\linewidth]{trie}
-  \caption{Voorbeeld van een \emph{trie}}
-  \label{fig:trie}
-\end{figure}
-
-Eerst vullen we de ontbrekende cijfers aan met `0'; er moeten voor en achter en tussen de letters cijfers staan, en \woord{.} geldt ook als letter. Dan splitsen we het patroon in letters en cijfers. De letters worden als index gebruikt in de knopen van de boom. In de knoop waar de laatste letter van het patroon naar wijst wordt de lijst met cijfers gehangen, in de figuur aangegeven met een zwart bolletje. Het aantal cijfers is altijd één meer dan het aantal letters.
-
-\medskip
-
-\begin{tabular}{llll}
-  \textbf{patroon} & \textbf{aangevuld} & \textbf{letters} & \textbf{cijfers} \\
-  . a 4            & 0 . 0 a 4          &  . a             & 0 0 4            \\
-  . a f 3          & 0 . 0 a 0 f 3      &  . a f           & 0 0 0 3          \\
-  4 f b            & 4 f 0 b 0          &  f b             & 4 0 0            \\
-\end{tabular}
-
-\medskip
 
 In de \TeX-implementatie wordt de \emph{trie} dan nog gecompactificeerd in een lineaire structuur, maar het gaat te ver voor dit artikel om dit te beschrijven en het is ook irrelevant voor de rest van het verhaal.
 
@@ -618,6 +603,8 @@ beter is.
 uitzonderingslijst aangegeven worden door daarin de parameters van
 \cmd{discretionary} op te nemen\cite[Chapter
 5, pp. 73--89]{luatex2025manual}, bijvoorbeeld
+
+\newpage
 \begin{verbatim}
 \hyphenation{menu{-}{}{u}tje oma{-}{}{a}tje
              caf{é-}{}{ee}tje}
@@ -672,6 +659,8 @@ Griekse) patronen is toegevoegd zodat ze ook in Android gebruikt zouden
 kunnen worden\footnote{Zie de discussie op de \texttt{tex-hyphen}
 mailing list:\url{https://tug.org/pipermail/tex-hyphen/2021-October/001901.html} en \url{https://tug.org/pipermail/tex-hyphen/2021-October/001894.html}}.
 
+\enlargethispage{-12pt}
+
 \section{Babel en \LuaTeX}
 \label{babel}
 
@@ -686,7 +675,7 @@ zijn ook voorbeelden te vinden voor andere talen. Hierbij moet wel
 opgemerkt worden dat de huidige documentatie van deze functies niet heel
 erg helder zijn. Zie ook \cite{babeltransforms}.
 
-Om te beginnen is er in de Nederlandse \texttt{babel}-ondersteuning een
+Om te beginnen is er in de Nederlandse \texttt{babel} ondersteuning een
 voorziening om een trema na een afbreekpunt weg te halen. Dit is de
 \texttt{diaeresis.hyphen} \emph{transform}. Dit is onafhankelijk van de
 meer traditionele aanpak van \texttt{babel} waarbij `\verb|"e|' zonder
@@ -723,17 +712,18 @@ worden weggelaten. Laten we kijken wat er in dit voorbeeld gebeurt.
 
 Het patroon is hier \texttt{eetje}. Je zou misschien denken dat dit ook
 toegepast wordt op woorden als \texttt{beetje} en \texttt{feetje}. Maar
-dit wordt toegepast na het afbreken en dan staat er in deze woorden al
+dit wordt toegepast na het afbreken en dan staat er in deze woorden als
 een afbreekpunt (dit wordt in dit argument met een \woord{|}
 aangegeven). Aangezien deze woorden afgebroken worden als
 \texttt{beet-je} en \texttt{fee-tje} zou het patroon \texttt{eet|je} of
 \texttt{ee|tje} moeten zijn om hier ook een match te geven, iets wat we
 natuurlijk niet willen.
 
-De eerste letter wordt vervangen door \verb|{ no = ee , pre = é- }|.
-Dit is in feite een \cmd{discretionary\{é-\}\{\}\{ee\}}, waarvan de
-elementen aangegeven worden met \texttt{pre}, \texttt{post} en
-\texttt{no}, en lege elementen mogen worden weggelaten.
+De eerste letter wordt vervangen door \verb|{ no = ee , pre = é- }|. Dit
+is in feite een
+\cmd{discretionary\{é-\}\{\}\{ee\}}, waarvan de elementen aangegeven
+worden met \texttt{pre}, \texttt{post} en \texttt{no}, en lege elementen
+weggelaten mogen worden.
 
 De tweede letter wordt weggelaten, omdat die al in de eerste verwerkt
 zit. Tenslotte wordt de rest van het patroon vervangen door de
@@ -751,7 +741,7 @@ worden.
 
 Met deze declaratie worden de woorden \texttt{cafeetje cafeetjes
   buurtcafeetje} afgebroken als \texttt{ca-fé-tje ca-fé-tjes
-  buurt-ca-fé-tje}.
+  buurt-ca-fé-tje}
 
 Voor zover ik weet zijn er met de huidige afbreekpatronen geen andere
 woorden die een match hebben met \texttt{eetje} (dus zonder afbreking).
@@ -896,7 +886,7 @@ gegenereerde patronen weer bij het genereren van Tsjecho-Slowaakse
 patronen. Dit kan ook nuttig zijn bij het kiezen van de parameters.
 
 De parameters die gebruikt zijn voor het genereren van de Tutelaers
-patronen zijn te vinden in \cite[Tabel~1]{tutelaers1993patronen}.
+patronen zijn te vinden in \cite[Tabel 1]{tutelaers1993patronen}.
 
 Behalve de bovengenoemde parameters moeten ook nog de minimale en
 maximale patroonlengte opgegeven worden. En verder welke niveaus
@@ -953,9 +943,12 @@ afgebroken woorden, o.a. het hier al eerder besproken
 
 Ik gebruik als voorbeeld de parameters zoals Petr Sojka die gebruikt
 heeft en die de meest correcte patronen voor het Tsjechisch
-opleverde\cite[Table~6]{sojka1995quovadis}\cite[Table~2]{sojka2021czechoslovak}.
-Alleen geef ik niveaus 1 en 2 op, terwijl Sojka, één niveau per run
-doet.
+opleverde\cite[Table 6]{sojka1995quovadis}\cite[Table
+2]{sojka2021czechoslovak}. Alleen geef ik niveaus 1 en 2 op, terwijl
+Sojka, één niveau per run doet.
+
+\enlargethispage{11pt}
+
 
 De aanroep van \texttt{patgen} krijgt vier bestandsnamen mee:
 \begin{enumerate}
@@ -1083,6 +1076,7 @@ writing pattmp.2
 \end{verbatim}
 \endgroup
 
+\smallskip
 We zien hier dat in deze run 11 passes worden gedaan (aangegeven door
 `\texttt{processing dictionary}'), waarvan 9 op niveau 1 en 2 op niveau 2.
 Hierbij is \verb|pat_len| de lengte van de patronen in deze pass,
@@ -1256,12 +1250,15 @@ GB54) acceptabel is. Piet Tutelaers denkt van wel.\footnote{Persoonlijke
 \begin{table}[htpb]
   \centering
   \begin{tabular}{c l r @{~}r @{~}r}
+    \toprule
     level & lengte & \multicolumn{3}{c}{parameters} \\
+    \midrule
     1     & 1--4  & 1 & 2 & 20     \\
     2     & 1--4  & 2 & 1 & 4      \\
     3     & 1--5  & 1 & 1 & 1      \\
     4     & 1--6  & 3 & 2 & 1      \\
     5     & 1--8  & 1 & 1000 & 1   \\
+    \bottomrule
   \end{tabular}
   \caption{Parameters voor \texttt{patgen} voor de Tutelaers
     patronen.}
@@ -1271,12 +1268,15 @@ GB54) acceptabel is. Piet Tutelaers denkt van wel.\footnote{Persoonlijke
 \begin{table}[htpb]
   \centering\small
   \begin{tabular}{c l r r r}
+    \toprule
     level & patronen & goed(\%) & fout(\%) & miss(\%) \\
+    \midrule
     1     & 832      & 97.48    & 11.13    & 2.52 \\
     2     & 1196     & 92.29    & 0.55     & 7.71 \\
     3     & 3672     & 99.86    & 3.87     & 0.14 \\
     4     & 2396     & 87.87    & 0.01     & 2.13 \\
     5     & 2167     & 100.00   & 0.01     & 0.00 \\
+    \bottomrule
   \end{tabular}
   \caption{Resultaten van \texttt{patgen} voor de Tutelaers
     patronen.}
