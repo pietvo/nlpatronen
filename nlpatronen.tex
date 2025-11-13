@@ -769,18 +769,18 @@ Om te beginnen zouden we het iets makkelijker kunnen doen met het \cmd{hyphenati
 \end{verbatim}
 Echter, het nadeel t.o.v. een patroon is dat dit alleen voor het woord
 zelf geldt en niet voor samenstellingen en afleidingen, zoals
-\texttt{omaatjes}. Een patroon kan dit wel. In \cite{babeltransforms}
-wordt het voorbeeld van \texttt{omaatje} ook gegeven, maar daar is het
-fout. Het patroon \texttt{aatje} is te ruim. Dan vallen ook
-\texttt{maatje} en \texttt{tomaatje} onder het patroon en worden dan
-resp. \texttt{ma-tje} en \texttt{toma-tje}\footnote{Standaard staat
-\cmd{righthyphenmin} op 3, daarom worden \texttt{maatje} en
+\texttt{omaatjes}. Een patroon kan dit wel.
+In \cite{babeltransforms} wordt het voorbeeld van \texttt{omaatje} ook
+gegeven, maar daar is het fout. Het patroon \texttt{aatje} is te ruim.
+Dan vallen ook \texttt{maatje} en \texttt{tomaatje} onder het patroon en
+worden dan resp. \texttt{ma-tje} en \texttt{toma-tje}\footnote{Standaard
+staat \cmd{righthyphenmin} op 3, daarom worden \texttt{maatje} en
 \texttt{tomaatje} niet als \texttt{\ldots aat-je} afgebroken}. En er
 zijn nog diverse andere woorden met \texttt{aatje}.
 
 Daarom nemen we \texttt{omaatje} in zijn geheel en combineren dit gelijk
-met \texttt{opaatje}.
-Hier gebruiken we de kracht van reguliere expressies.
+met \texttt{opaatje}. Hier gebruiken we de kracht van reguliere
+expressies.
 \begin{verbatim}
 \babelposthyphenation{dutch}{o[mp]aatje}{
 {}, {}, {},
@@ -947,7 +947,7 @@ opleverde\cite[Table 6]{sojka1995quovadis}\cite[Table
 2]{sojka2021czechoslovak}. Alleen geef ik niveaus 1 en 2 op, terwijl
 Sojka, één niveau per run doet.
 
-\enlargethispage{11pt}
+%\enlargethispage{11pt}
 
 
 De aanroep van \texttt{patgen} krijgt vier bestandsnamen mee:
@@ -1405,7 +1405,7 @@ En bekend verschil van de spelling van 2005 met de vorige is het woord
 \texttt{paardenbloem}, vroeger \texttt{paardebloem}. Beide worden door de
 diverse patronen correct afgebroken.
 
-Het lijkt er dus op dat deze patronen nog heel goed dienst kunnen doen.
+Het lijkt er dus op dat deze patronen nog goed dienst kunnen doen.
 Maar het zou ook wel goed zijn om te controleren of ze op een
 geactualiseerde woordenlijst het nog steeds zo goed doen.
 
@@ -1661,7 +1661,7 @@ dus achterwaartse compatibiliteit is in dit opzicht gewaarborgd.
 
 \section{Dankwoorden}
 
-Ik wil hierbij Gerard Kuiken, Piet Tutelaers, Frans Goddijn en Sander
+Ik wil hierbij Gerard Kuiken, Piet Tutelaers, Frans Goddijn, Taco Hoekwater en Sander
 van Geloven bedanken voor hun inbreng.
 
 % Bibliography
